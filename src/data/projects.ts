@@ -24,6 +24,11 @@ export const projects: Project[] = [
     name: 'Jarvis',
     description: 'Product of Dubizzle Labs providing CRM strategies and solutions for other products like Zameen, OLX, Bayut and Dubizzle.',
     imageUrl: '/jarvis.svg'
+  },
+  {
+    name: 'Telesesh',
+    description: 'Online Speech Therapy Helping children build clear communication skills through engaging and effective virtual sessions.',
+    imageUrl: '/telesesh.svg'
   }
 ];
 
