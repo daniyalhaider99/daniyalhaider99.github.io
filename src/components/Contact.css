@@ -1,0 +1,197 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+/* --- Channels ------------------------------------------------------------- */
+
+.contact-aside {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  color: var(--text);
+}
+
+.contact-channel:hover {
+  color: var(--text);
+}
+
+.contact-channel-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-md);
+  background: var(--primary-a10);
+  border: 1px solid var(--primary-a20);
+  color: var(--primary-soft);
+  font-size: 1.1rem;
+  transition: background var(--t-base), color var(--t-base);
+}
+
+.contact-channel:hover .contact-channel-icon {
+  background: var(--accent-a20);
+  color: var(--accent);
+}
+
+.contact-channel-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-channel-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.contact-channel-value {
+  font-size: var(--fs-sm);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* --- Form ----------------------------------------------------------------- */
+
+.contact-form-wrap {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.contact-form-wrap:hover {
+  /* The form is not a clickable card — don't lift it. */
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-dim);
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--primary-a40);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-a20);
+}
+
+/* Only flag invalid fields after the user has actually typed something. */
+.field input:not(:placeholder-shown):invalid,
+.field textarea:not(:placeholder-shown):invalid {
+  border-color: #e5645f;
+}
+
+.contact-submit {
+  justify-self: start;
+  padding-inline: 2rem;
+  font-size: var(--fs-sm);
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Alerts --------------------------------------------------------------- */
+
+.contact-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid;
+  font-size: var(--fs-sm);
+  animation: project-expand 300ms var(--ease);
+}
+
+.contact-alert.is-success {
+  border-color: rgba(61, 220, 151, 0.35);
+  background: rgba(61, 220, 151, 0.1);
+  color: #6ee7b7;
+}
+
+.contact-alert.is-error {
+  border-color: rgba(229, 100, 95, 0.35);
+  background: rgba(229, 100, 95, 0.1);
+  color: #f2a09c;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-submit {
+    justify-self: stretch;
+  }
+}

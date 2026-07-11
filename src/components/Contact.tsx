@@ -1,142 +1,149 @@
 import React, { useState, useRef, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'animate.css';
+import { FaEnvelope, FaLinkedin, FaGithub, FaPaperPlane, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
+import Reveal from './Reveal';
+import { site } from '../data/site';
+import './Contact.css';
+
+type Status = { type: 'success' | 'error' | null; message: string };
 
 const Contact: React.FC = () => {
   const form = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<{
-    type: 'success' | 'error' | null;
-    message: string;
-  }>({ type: null, message: '' });
+  const [status, setStatus] = useState<Status>({ type: null, message: '' });
 
   useEffect(() => {
-    console.log('Component mounted - Initializing EmailJS');
     emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submission started');
+    if (!form.current) return;
 
     setIsSubmitting(true);
-    setSubmitStatus({ type: null, message: '' });
+    setStatus({ type: null, message: '' });
 
     try {
-      if (!form.current) {
-        console.log('Form reference is null');
-        return;
-      }
-
-      console.log('Form data:', {
-        name: form.current.user_name.value,
-        email: form.current.user_email.value,
-        subject: form.current.subject.value,
-        message: form.current.message.value
-      });
-
-      console.log('Attempting to send email...');
       const result = await emailjs.sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_KEY,
         import.meta.env.VITE_EMAILJS_TEMPLATE_KEY,
         form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       );
-      console.log('EmailJS Result:', result);
 
-      if (result.status === 200) {
-        console.log('Email sent successfully');
-        setSubmitStatus({
-          type: 'success',
-          message: 'Message sent successfully! I will get back to you soon.'
-        });
-        form.current.reset();
-      } else {
-        console.log('Email sending failed:', result);
-        throw new Error('Failed to send message');
-      }
+      if (result.status !== 200) throw new Error('Failed to send message');
+
+      setStatus({
+        type: 'success',
+        message: 'Message sent successfully! I will get back to you soon.',
+      });
+      form.current.reset();
     } catch (error) {
-      console.error('EmailJS Error:', error);
-      setSubmitStatus({
+      setStatus({
         type: 'error',
-        message: 'Failed to send message. Please try again later.'
+        message: 'Failed to send message. Please try again later.',
       });
     } finally {
-      console.log('Form submission completed');
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="container">
-      <section id="contact" className="animate__animated animate__fadeIn py-5">
-        <div className="container">
-          <h1 className="section-title text-center mb-5">Open For New Project</h1>
-          <h1 className="section-title text-center mb-5" style={{ color: 'dodgerblue' }}>LET'S CONNECT</h1>
-          <div className="row justify-content-center">
-            <div className="col-md-8">
-              {submitStatus.type && (
-                <div className={`alert alert-${submitStatus.type === 'success' ? 'success' : 'danger'} mb-4`}>
-                  {submitStatus.message}
-                </div>
+    <section id="contact" className="section">
+      <div className="container-x">
+        <Reveal className="section-head is-centered">
+          <span className="section-eyebrow">Contact</span>
+          <h2 className="section-title">Let&apos;s Connect</h2>
+          <p className="section-sub">
+            Open for new projects. Tell me what you are building and I will get back to you.
+          </p>
+        </Reveal>
+
+        <div className="contact-grid">
+          <Reveal className="contact-aside">
+            <a className="contact-channel card-surface" href={`mailto:${site.email}`}>
+              <span className="contact-channel-icon" aria-hidden="true">
+                <FaEnvelope />
+              </span>
+              <span className="contact-channel-text">
+                <span className="contact-channel-label">Email</span>
+                <span className="contact-channel-value">{site.email}</span>
+              </span>
+            </a>
+
+            <a
+              className="contact-channel card-surface"
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="contact-channel-icon" aria-hidden="true">
+                <FaLinkedin />
+              </span>
+              <span className="contact-channel-text">
+                <span className="contact-channel-label">LinkedIn</span>
+                <span className="contact-channel-value">Connect with me</span>
+              </span>
+            </a>
+
+            <a
+              className="contact-channel card-surface"
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="contact-channel-icon" aria-hidden="true">
+                <FaGithub />
+              </span>
+              <span className="contact-channel-text">
+                <span className="contact-channel-label">GitHub</span>
+                <span className="contact-channel-value">See my code</span>
+              </span>
+            </a>
+          </Reveal>
+
+          <Reveal delay={100} className="contact-form-wrap card-surface">
+            {/* Announced to screen readers the moment the request resolves. */}
+            <div role="status" aria-live="polite">
+              {status.type && (
+                <p className={`contact-alert is-${status.type}`}>
+                  {status.type === 'success' ? <FaCheckCircle /> : <FaExclamationCircle />}
+                  {status.message}
+                </p>
               )}
-              <form ref={form} onSubmit={handleSubmit} className="contact-form">
-                <div className="mb-4">
-                  <label htmlFor="name" className="form-label text-start d-block">Full Name</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="name"
-                    name="user_name"
-                    required
-                  />
-                </div>
-                <div className="mb-4">
-                  <label htmlFor="email" className="form-label text-start d-block">Email</label>
-                  <input
-                    type="email"
-                    className="form-control"
-                    id="email"
-                    name="user_email"
-                    required
-                  />
-                </div>
-                <div className="mb-4">
-                  <label htmlFor="subject" className="form-label text-start d-block">Subject</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="subject"
-                    name="subject"
-                    required
-                  />
-                </div>
-                <div className="mb-4">
-                  <label htmlFor="message" className="form-label text-start d-block">Message</label>
-                  <textarea
-                    className="form-control"
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                  ></textarea>
-                </div>
-                <div className="text-center">
-                  <button
-                    type="submit"
-                    className="btn btn-primary px-5 py-2 w-100"
-                    disabled={isSubmitting}
-                  >
-                    {isSubmitting ? 'Sending...' : 'Send Message'}
-                  </button>
-                </div>
-              </form>
             </div>
-          </div>
+
+            <form ref={form} onSubmit={handleSubmit} className="contact-form" noValidate={false}>
+              <div className="field-row">
+                <div className="field">
+                  <label htmlFor="name">Full Name</label>
+                  <input type="text" id="name" name="user_name" autoComplete="name" required />
+                </div>
+                <div className="field">
+                  <label htmlFor="email">Email</label>
+                  <input type="email" id="email" name="user_email" autoComplete="email" required />
+                </div>
+              </div>
+
+              <div className="field">
+                <label htmlFor="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required />
+              </div>
+
+              <div className="field">
+                <label htmlFor="message">Message</label>
+                <textarea id="message" name="message" rows={6} required />
+              </div>
+
+              <button type="submit" className="btn btn-primary contact-submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Sending…' : 'Send message'}
+                {!isSubmitting && <FaPaperPlane aria-hidden="true" />}
+              </button>
+            </form>
+          </Reveal>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };
 

@@ -2,27 +2,31 @@ import React from 'react';
 import Header from './components/Header';
 import Home from './components/Home';
 import About from './components/About';
+import Skills from './components/Skills';
 import Services from './components/Services';
 import Works from './components/Works';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min';
-import 'animate.css';
-import '../styles.css';
+import './styles/theme.css';
 
 const App: React.FC = () => (
-  <div>
+  <>
+    <a className="skip-link" href="#main">
+      Skip to content
+    </a>
     <Header />
-    <Home />
-    <About />
-    <Services />
-    <Works />
-    <Testimonials />
-    <Contact />
+    <main id="main">
+      <Home />
+      <About />
+      <Skills />
+      <Services />
+      <Works />
+      <Testimonials />
+      <Contact />
+    </main>
     <Footer />
-  </div>
+  </>
 );
 
 export default App;
