@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FaCode, FaLayerGroup, FaRocket } from 'react-icons/fa';
+import { FaCode, FaRocket } from 'react-icons/fa';
 import Reveal from './Reveal';
 import { roleTexts } from '../data/about';
 import { projects } from '../data/projects';
@@ -51,10 +51,11 @@ const About: React.FC = () => {
 
   const years = useMemo(yearsOfExperience, []);
 
+  // Both figures are derived, not asserted — years from the start date, projects
+  // from the data file — so they can't drift out of date.
   const stats = [
     { icon: <FaCode />, value: `${years}+`, label: 'Years of Experience' },
-    { icon: <FaRocket />, value: `${projects.length}+`, label: 'Projects Delivered' },
-    { icon: <FaLayerGroup />, value: '5+', label: 'Technologies Mastered' },
+    { icon: <FaRocket />, value: `${projects.length}`, label: 'Production Systems Shipped' },
   ];
 
   return (

@@ -1,6 +1,10 @@
+/**
+ * Cycled by the typewriter in the About heading. Keep these tight and aligned
+ * with the hero's positioning — every extra role dilutes the specialisation.
+ */
 export const roleTexts = [
-  'Full Stack Developer',
-  'Prompt Engineer',
-  'DevOps Engineer',
-  'Problem Solver'
+  'Ruby on Rails Engineer',
+  'Backend Engineer',
+  'AI & LLM Engineer',
+  'DevOps Engineer'
 ];

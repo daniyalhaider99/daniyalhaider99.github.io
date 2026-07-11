@@ -22,7 +22,7 @@ export const services: Service[] = [
   },
   {
     title: "Data Migration",
-    description: "I specialize in developing robust and scalable APIs that serve as the backbone for your applications. Whether it's RESTful or GraphQL, I ensure seamless integration and high performance to meet your business needs.",
+    description: "I move data between systems without losing it and without taking you offline. From schema design and legacy data clean-up to staged rollouts and verification, I plan migrations that are reversible, auditable, and safe to run against production.",
     image: "/data_migration.svg"
   },
 ];

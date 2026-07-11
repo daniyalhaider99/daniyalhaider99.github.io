@@ -6,33 +6,53 @@ export interface SkillGroup {
 }
 
 /**
- * Shown as the headline strip — the things worth reading if someone only
- * scans for five seconds.
+ * The headline strip — what someone reads if they only scan for five seconds.
+ * Ordered to lead with the differentiators, not the table stakes.
  */
 export const featuredSkills: string[] = [
   'Ruby on Rails',
   'Ruby',
   'PostgreSQL',
   'Redis',
-  'Docker',
-  'Kubernetes',
-  'AWS',
+  'Sidekiq',
   'REST APIs',
   'OpenAI',
   'Claude',
   'Portkey',
   'RAG',
   'Prompt Engineering',
+  'Docker',
+  'Kubernetes',
+  'AWS',
   'Hotwire',
-  'Turbo',
   'RSpec',
-  'Git',
   'New Relic',
   'Performance Optimization',
   'Technical Leadership',
 ];
 
+/**
+ * Order matters: AI leads because it is the differentiator against other Rails
+ * engineers. Table-stakes items (debugging, pull requests, merge conflicts,
+ * Slack) are deliberately omitted — listing them reads as junior.
+ */
 export const skillGroups: SkillGroup[] = [
+  {
+    category: 'AI & LLM Engineering',
+    icon: 'ai',
+    skills: [
+      'OpenAI API',
+      'Claude API',
+      'Portkey (LLM Gateway)',
+      'Prompt Engineering',
+      'Prompt Versioning',
+      'Retrieval-Augmented Generation (RAG)',
+      'LLM Integration',
+      'AI-powered Document Processing',
+      'Structured JSON Generation',
+      'AI Workflow Automation',
+    ],
+  },
   {
     category: 'Backend Development',
     icon: 'backend',
@@ -44,30 +64,12 @@ export const skillGroups: SkillGroup[] = [
       'Microservices',
       'Background Jobs (Sidekiq / ActiveJob)',
       'Service Objects',
-      'MVC Architecture',
       'Authentication & Authorization',
-      'API Integrations',
+      'Third-party Integrations',
     ],
   },
   {
-    category: 'AI & LLMs',
-    icon: 'ai',
-    skills: [
-      'OpenAI API',
-      'Claude API',
-      'Portkey',
-      'Prompt Engineering',
-      'Prompt Versioning',
-      'Retrieval-Augmented Generation (RAG)',
-      'LLM Integration',
-      'AI-powered Document Processing',
-      'Structured JSON Generation',
-      'AI Workflow Automation',
-      'Embeddings',
-    ],
-  },
-  {
-    category: 'Databases',
+    category: 'Databases & Performance',
     icon: 'database',
     skills: [
       'PostgreSQL',
@@ -77,17 +79,16 @@ export const skillGroups: SkillGroup[] = [
       'SQL Query Optimization',
       'Index Optimization',
       'Database Migrations',
+      'Performance Tuning',
     ],
   },
   {
-    category: 'Architecture & Engineering',
+    category: 'Architecture',
     icon: 'leadership',
     skills: [
       'Backend Architecture',
       'API Design',
       'Scalable System Design',
-      'Performance Tuning',
-      'Third-party Integrations',
       'Production Issue Resolution',
       'SDLC',
     ],
@@ -105,37 +106,26 @@ export const skillGroups: SkillGroup[] = [
       'Turbo',
       'Stimulus.js',
       'JavaScript (ES6+)',
-      'HTML5',
-      'CSS3',
       'Tailwind CSS',
-      'Bootstrap',
+      'HTML5 & CSS3',
     ],
   },
   {
-    category: 'Testing & Quality',
+    category: 'Testing & Observability',
     icon: 'testing',
-    skills: [
-      'RSpec',
-      'Unit Testing',
-      'Integration Testing',
-      'Code Reviews',
-      'Debugging',
-      'Performance Optimization',
-    ],
+    skills: ['RSpec', 'Unit Testing', 'Integration Testing', 'New Relic'],
   },
   {
-    category: 'Tools & Collaboration',
+    category: 'Leadership',
     icon: 'tools',
     skills: [
-      'Git / GitHub / GitLab',
-      'Postman',
-      'Swagger / OpenAPI',
-      'New Relic',
-      'Jira / Linear / ClickUp',
-      'Claude Code',
-      'Cursor',
-      'GitHub Copilot',
+      'Technical Leadership',
+      'Mentoring Junior Developers',
+      'Code Reviews',
+      'Technical Interviews',
+      'Stakeholder Communication',
       'Agile / Scrum',
+      'Sprint Planning',
     ],
   },
 ];
