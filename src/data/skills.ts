@@ -5,130 +5,62 @@ export interface SkillGroup {
   skills: string[];
 }
 
-/**
- * The headline strip — what someone reads if they only scan for five seconds.
- * Ordered to lead with the differentiators, not the table stakes.
- */
-export const featuredSkills: string[] = [
-  'Ruby on Rails',
-  'Ruby',
-  'PostgreSQL',
-  'Redis',
-  'Sidekiq',
-  'REST APIs',
-  'OpenAI',
-  'Claude',
-  'Portkey',
-  'RAG',
-  'Prompt Engineering',
-  'N+1 & Query Optimization',
-  'Kubernetes',
-  'AWS',
-  'Hotwire',
-  'RSpec',
-  'New Relic',
-  'Performance Optimization',
-  'Technical Leadership',
-];
-
-/**
- * Order matters: AI leads because it is the differentiator against other Rails
- * engineers. Table-stakes items (debugging, pull requests, merge conflicts,
- * Slack) are deliberately omitted — listing them reads as junior.
- */
+/** Only what the résumé backs up. Keep it that way. */
 export const skillGroups: SkillGroup[] = [
   {
-    category: 'AI & LLM Engineering',
-    icon: 'ai',
-    skills: [
-      'OpenAI API',
-      'Claude API',
-      'Portkey (LLM Gateway)',
-      'Prompt Engineering',
-      'Prompt Versioning',
-      'Retrieval-Augmented Generation (RAG)',
-      'LLM Integration',
-      'AI-powered Document Processing (Unstract)',
-      'Structured JSON Generation',
-      'AI Workflow Automation',
-    ],
-  },
-  {
-    category: 'Backend Development',
+    category: 'Backend',
     icon: 'backend',
     skills: [
       'Ruby',
-      'Ruby on Rails (6, 7 & 8)',
-      'RESTful APIs',
-      'JSON APIs',
+      'Ruby on Rails 6, 7, 8',
+      'REST APIs',
       'Microservices',
-      'Background Jobs (Sidekiq / GoodJob / Delayed Job)',
-      'Swagger / API Docs',
-      'Service Objects',
-      'Authentication & Authorization',
-      'Third-party Integrations',
+      'Sidekiq',
+      'GoodJob',
+      'Delayed Job',
+      'Swagger',
     ],
   },
   {
-    category: 'Databases & Performance',
+    category: 'Databases',
     icon: 'database',
     skills: [
       'PostgreSQL',
       'MySQL',
       'Redis',
-      'Database Design',
-      'SQL Query Optimization',
-      'Index Optimization',
-      'N+1 Elimination',
       'Elasticsearch',
-      'Database Migrations',
-      'Performance Tuning',
+      'Query optimisation',
+      'N+1 fixes',
+      'Data migrations',
     ],
   },
   {
-    category: 'Architecture',
-    icon: 'leadership',
-    skills: [
-      'Backend Architecture',
-      'API Design',
-      'Scalable System Design',
-      'Production Issue Resolution',
-      'SDLC',
-    ],
-  },
-  {
-    category: 'Cloud & DevOps',
-    icon: 'cloud',
-    skills: ['Kubernetes', 'AWS', 'AWS CloudWatch', 'Hetzner Cloud', 'CI/CD', 'Nginx', 'Linux'],
+    category: 'AI',
+    icon: 'ai',
+    skills: ['LLM integration', 'Prompt engineering', 'Portkey', 'Unstract', 'Claude Code'],
   },
   {
     category: 'Frontend',
     icon: 'frontend',
     skills: [
       'Hotwire',
-      'Turbo',
-      'Stimulus.js',
-      'JavaScript (ES6+)',
+      'Stimulus',
       'Tailwind CSS',
-      'HTML5 & CSS3',
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'HTML & CSS',
+      'Bootstrap',
     ],
   },
   {
-    category: 'Testing & Observability',
+    category: 'Infrastructure',
+    icon: 'cloud',
+    skills: ['Kubernetes', 'AWS', 'CloudWatch', 'Hetzner', 'Git', 'GitHub', 'GitLab'],
+  },
+  {
+    category: 'Testing & Process',
     icon: 'testing',
-    skills: ['RSpec', 'Unit Testing', 'Integration Testing', 'New Relic'],
-  },
-  {
-    category: 'Leadership',
-    icon: 'tools',
-    skills: [
-      'Technical Leadership',
-      'Mentoring Junior Developers',
-      'Code Reviews',
-      'Technical Interviews',
-      'Stakeholder Communication',
-      'Agile / Scrum',
-      'Sprint Planning',
-    ],
+    skills: ['RSpec', 'Code reviews', 'Technical interviews', 'Linear', 'Jira', 'ClickUp'],
   },
 ];

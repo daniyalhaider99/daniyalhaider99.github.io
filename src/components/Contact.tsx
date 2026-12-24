@@ -55,7 +55,7 @@ const Contact: React.FC = () => {
           <span className="section-eyebrow">Contact</span>
           <h2 className="section-title">Get in Touch</h2>
           <p className="section-sub">
-            Have a Rails app that needs to be faster or smarter? Tell me what you are building and I will get back to you.
+            Tell me what you are working on and I will reply by email.
           </p>
         </Reveal>
 
@@ -82,7 +82,7 @@ const Contact: React.FC = () => {
               </span>
               <span className="contact-channel-text">
                 <span className="contact-channel-label">LinkedIn</span>
-                <span className="contact-channel-value">Connect with me</span>
+                <span className="contact-channel-value">in/daniyal-haider-93b88b219</span>
               </span>
             </a>
 
@@ -97,7 +97,7 @@ const Contact: React.FC = () => {
               </span>
               <span className="contact-channel-text">
                 <span className="contact-channel-label">GitHub</span>
-                <span className="contact-channel-value">See my code</span>
+                <span className="contact-channel-value">github.com/daniyalhaider99</span>
               </span>
             </a>
           </Reveal>

@@ -142,9 +142,9 @@ const Home: React.FC = () => {
             </h1>
 
             <p className="hero-desc">
-              I help SaaS teams speed up and scale their Ruby on Rails apps: slow queries, N+1s,
-              background jobs piling up, PostgreSQL schemas, and Kubernetes and AWS deployments. I
-              also ship LLM features into existing Rails products without a rewrite.
+              I am a Ruby on Rails engineer with 4+ years in production codebases. Most of my work is
+              finding out why a Rails app is slow and fixing it, and adding LLM features to products
+              that already have users.
             </p>
 
             <div className="hero-actions">

@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   gap: var(--sp-5);
-  max-width: min(100%, 1100px);
+  max-width: min(100%, 1000px);
   margin: 0 auto;
   padding: 0 0 0 2rem;
   list-style: none;
@@ -17,48 +17,40 @@
   left: 0.45rem;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(180deg, var(--primary), var(--accent) 60%, transparent);
-  opacity: 0.55;
+  background: linear-gradient(180deg, var(--primary), var(--primary-a20) 70%, transparent);
 }
 
 .timeline-item {
   position: relative;
 }
 
+/* Centred on the rail, level with the company name. */
 .timeline-dot {
   position: absolute;
-  top: 1.6rem;
-  left: calc(-2rem + 0.45rem - 6px + 1px);
+  top: calc(var(--sp-6) + 0.45rem);
+  left: calc(-2rem + 0.45rem + 1px - 6px);
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--primary-soft);
-  box-shadow: 0 0 0 4px var(--primary-a10);
 }
 
 .timeline-item:first-child .timeline-dot {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-a20);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
+/* One rhythm for every card: the same gap between every block. */
 .timeline-card {
   display: grid;
   gap: var(--sp-4);
-  padding: var(--sp-5) var(--sp-6);
-}
-
-.timeline-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--sp-3) var(--sp-5);
+  padding: var(--sp-6);
 }
 
 .timeline-company {
   font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
 }
 
 .timeline-company a {
@@ -66,11 +58,11 @@
 }
 
 .timeline-company a:hover {
-  color: var(--accent);
+  color: var(--primary-soft);
 }
 
 .timeline-context {
-  margin-top: 0.15rem;
+  margin-top: var(--sp-1);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.04em;
@@ -78,21 +70,29 @@
   color: var(--text-dim);
 }
 
-.timeline-roles {
-  display: grid;
-  gap: 0.35rem;
+.timeline-roles,
+.timeline-highlights,
+.timeline-stack {
   list-style: none;
   padding: 0;
   margin: 0;
-  text-align: right;
+}
+
+.timeline-roles {
+  display: grid;
+  gap: var(--sp-2);
 }
 
 .timeline-roles li {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
 }
 
 .timeline-role {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   font-weight: 600;
   color: var(--text);
 }
@@ -100,31 +100,38 @@
 .timeline-period {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--accent);
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .timeline-highlights {
   display: grid;
-  gap: 0.45rem;
-  margin: 0;
-  padding-left: 1.1rem;
-  list-style: disc;
+  gap: var(--sp-2);
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
   color: var(--text-muted);
 }
 
-.timeline-highlights li::marker {
-  color: var(--primary-soft);
+.timeline-highlights li {
+  position: relative;
+  padding-left: var(--sp-5);
+}
+
+.timeline-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0.3rem;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
 }
 
 .timeline-stack {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
-  list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
 @media (max-width: 640px) {
@@ -137,14 +144,11 @@
   }
 
   .timeline-dot {
-    left: calc(-1.5rem + 0.3rem - 6px + 1px);
+    top: calc(var(--sp-5) + 0.45rem);
+    left: calc(-1.5rem + 0.3rem + 1px - 6px);
   }
 
   .timeline-card {
     padding: var(--sp-5);
-  }
-
-  .timeline-roles {
-    text-align: left;
   }
 }

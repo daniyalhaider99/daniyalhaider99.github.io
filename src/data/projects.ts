@@ -41,14 +41,14 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'win-ad',
-    name: 'WinAD — Winthrop Intelligence',
+    name: 'WinAD (Winthrop Intelligence)',
     description:
       'An AI-powered ingestion pipeline for a college athletics intelligence platform. It replaced a manual contract-processing workflow with upload, AI extraction, preview and one-step import.',
     domain: 'AI / LLM · Infinikorn',
     featured: true,
     technologies: ['Ruby on Rails', 'Hotwire', 'Unstract', 'Portkey', 'Prompt Engineering'],
     problemSolved:
-      'Contracts arrived through Google Drive or email. The data team parsed each one with AI by hand, assembled the results into a CSV and uploaded it — slow, repetitive and easy to get wrong.',
+      'Contracts arrived through Google Drive or email. The data team parsed each one with AI by hand, assembled the results into a CSV and uploaded it. It was slow and error-prone.',
     keyFeatures: [
       'Users upload a PDF after choosing the school, content type and year.',
       'Unstract extracts the text from the document.',
@@ -56,11 +56,11 @@ export const projects: Project[] = [
       'The data team reviews the previews and imports them in a single step.',
     ],
     architectureHighlights: [
-      'Prompts live in Portkey rather than in the codebase, so they can be changed and versioned without a deploy.',
-      'Human review sits between AI output and the database: nothing is imported until the data team approves the preview.',
+      'Prompts live in Portkey rather than in the codebase, so they can be changed without a deploy.',
+      'Nothing is imported until the data team approves the preview.',
     ],
     businessImpact: [
-      'Turned a manual gather-parse-CSV-upload routine into one upload and one review-and-import step.',
+      'Replaced the manual parse-and-CSV routine with one upload and one review step.',
     ],
   },
   {

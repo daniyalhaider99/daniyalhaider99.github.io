@@ -8,38 +8,10 @@
 /* --- Copy ---------------------------------------------------------------- */
 
 .about-title {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
   font-size: var(--fs-2xl);
   margin-bottom: var(--sp-5);
 }
 
-.about-typed {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.3em;
-  background: linear-gradient(100deg, var(--primary-soft), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.about-cursor {
-  display: inline-block;
-  width: 3px;
-  height: 1em;
-  margin-left: 0.15em;
-  border-radius: 2px;
-  background: var(--accent);
-  animation: caret-blink 1s steps(2, start) infinite;
-}
-
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
 
 .about-text {
   max-width: 38rem;
@@ -88,10 +60,7 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  background: linear-gradient(100deg, var(--primary-soft), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--primary-soft);
 }
 
 .stat-label {

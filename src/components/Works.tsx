@@ -114,8 +114,8 @@ const Works: React.FC = () => {
           <span className="section-eyebrow">Work</span>
           <h2 className="section-title">Featured Projects</h2>
           <p className="section-sub">
-            Production platforms I have built, scaled and maintained — AI pipelines, EdTech,
-            HealthTech, FinTech, events and large-scale CRM.
+            Client work from Infinikorn, Dubizzle Labs and DevnTech, plus freelance projects. Open a
+            card for the full case study.
           </p>
         </Reveal>
 

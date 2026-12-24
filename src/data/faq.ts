@@ -3,40 +3,31 @@ export interface Faq {
   answer: string;
 }
 
-/**
- * Written for answer engines as much as for people: each answer opens with a
- * complete, quotable sentence. Rendered on the page and emitted as FAQPage
- * JSON-LD from the same source, so the two never drift apart.
- */
+/** Rendered on the page and emitted as FAQPage JSON-LD from the same source. */
 export const faqs: Faq[] = [
   {
     question: 'Who is Daniyal Haider?',
     answer:
-      'Daniyal Haider is a Senior Ruby on Rails Engineer based in Lahore, Pakistan, working remotely with European and US teams. Daniyal has 4+ years of production Rails experience and is currently Lead Software Engineer at Tandvacature, a Dutch job platform for dental care.',
+      'I am a Senior Ruby on Rails Engineer from Lahore, Pakistan, with 4+ years of production Rails experience. I am currently Lead Software Engineer at Tandvacature and I take on remote contract work.',
   },
   {
-    question: 'What does Daniyal Haider specialise in?',
+    question: 'What kind of Rails work do you take on?',
     answer:
-      'Daniyal specialises in speeding up and scaling Ruby on Rails apps: eliminating N+1 queries, fixing slow background jobs, and optimising PostgreSQL and MySQL queries and schemas. Daniyal also builds features on Rails 7 and 8 with Hotwire, REST APIs and third-party integrations, Kubernetes and AWS deployments, and LLM features inside existing Rails products.',
+      'Mostly performance work (N+1 queries, slow background jobs, PostgreSQL and MySQL tuning), new features on Rails 7 and 8, API integrations, and adding LLM features to existing apps.',
   },
   {
-    question: 'Is Daniyal Haider available for remote Ruby on Rails contract work?',
+    question: 'Are you available for remote contract work?',
     answer:
-      'Yes. Daniyal takes on remote Ruby on Rails contract work for SaaS teams. The quickest way to start is the contact form on this site, email, or a message on LinkedIn.',
+      'Yes. Send a message through the form below, email me, or reach out on LinkedIn.',
   },
   {
-    question: 'Can AI features be added to an existing Rails app without a rewrite?',
+    question: 'Can you add AI features to an existing Rails app?',
     answer:
-      'Yes. At Infinikorn, Daniyal built the WinAD AI ingestion pipeline inside an existing Rails app: Unstract extracts text from uploaded PDFs, Portkey-managed prompts generate preview records, and the data team reviews them before a one-step import.',
+      'Yes, without rewriting it. On WinAD I added PDF extraction with Unstract and Portkey-managed prompts to an existing Rails app, with a review step before anything is imported.',
   },
   {
-    question: 'Which Rails versions and tools does Daniyal Haider work with?',
+    question: 'What time zone do you work in?',
     answer:
-      'Daniyal works with Ruby on Rails 6, 7 and 8, Ruby, PostgreSQL, MySQL, Redis, Sidekiq, GoodJob, Hotwire, Stimulus and RSpec, and deploys on Kubernetes, AWS and Hetzner.',
-  },
-  {
-    question: 'What time zone does Daniyal Haider work in?',
-    answer:
-      'Daniyal works from Lahore in Pakistan Standard Time (UTC+5) and collaborates remotely with teams in Europe and the US.',
+      'Pakistan Standard Time (UTC+5). I have worked with teams in Europe and the US.',
   },
 ];

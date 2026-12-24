@@ -11,10 +11,10 @@ const Faq: React.FC = () => (
       <Reveal className="section-head">
         <span className="section-eyebrow">FAQ</span>
         <h2 id="faq-title" className="section-title">
-          Questions Clients Ask
+          Common Questions
         </h2>
         <p className="section-sub">
-          Short answers about how I work, what I work on, and how to start a project.
+          If yours is not here, send me a message.
         </p>
       </Reveal>
 

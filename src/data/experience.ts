@@ -23,8 +23,7 @@ export const experience: Experience[] = [
     context: 'Remote · Europe',
     roles: [{ title: 'Lead Software Engineer', period: 'Sep 2026 – Present' }],
     highlights: [
-      'Lead engineer on Tandvacature, the Dutch job platform for dental care, listing vacancies for dentists, dental hygienists and assistants across the Netherlands.',
-      'Working remotely with a European team.',
+      'Tandvacature is a Dutch job platform listing dental care vacancies across the Netherlands.',
     ],
     stack: [],
   },
@@ -36,8 +35,8 @@ export const experience: Experience[] = [
       { title: 'Software Engineer', period: 'Feb 2025 – Jan 2026' },
     ],
     highlights: [
-      'Led backend delivery across Rails 7 and 8 projects, owning architecture decisions and code reviews.',
-      'Eliminated N+1 queries and workflow bottlenecks, and added CloudWatch alarms for early warning.',
+      'Led backend work across Rails 7 and 8 projects, including architecture decisions and code reviews.',
+      'Fixed N+1 queries and workflow bottlenecks, and added CloudWatch alarms.',
       'Built the WinAD AI ingestion pipeline with Unstract and Portkey-managed prompts.',
       'Took part in the Journey Tracker Rails 7 → 8 upgrade and replaced its two legacy UIs with one Tailwind UI.',
     ],

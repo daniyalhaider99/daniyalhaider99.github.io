@@ -80,7 +80,7 @@ const website = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   url: abs('/'),
-  name: `${site.name} — ${site.role}`,
+  name: `${site.name}, ${site.role}`,
   inLanguage: 'en',
   publisher: { '@id': PERSON_ID },
 };
@@ -97,7 +97,7 @@ type Meta = {
 };
 
 const homeMeta = (): Meta => {
-  const title = `${site.name} — ${site.role} | Rails Performance & AI Features`;
+  const title = `${site.name} | ${site.role}, Rails Performance and AI Features`;
   const description = `${site.name} is a ${site.role} who helps SaaS teams speed up and scale their Rails apps and ship AI features that work. PostgreSQL, Kubernetes, AWS and LLM integration. Remote from Lahore, Pakistan.`;
   return {
     title,
@@ -136,7 +136,7 @@ const homeMeta = (): Meta => {
 
 const projectMeta = (p: Project): Meta => {
   const path = caseStudyPath(p.slug);
-  const title = `${p.name} — Ruby on Rails Case Study | ${site.name}`;
+  const title = `${p.name}: Ruby on Rails Case Study | ${site.name}`;
   return {
     title,
     description: p.description,

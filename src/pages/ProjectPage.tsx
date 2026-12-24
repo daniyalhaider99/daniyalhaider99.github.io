@@ -103,7 +103,7 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
             <div>
               <h2 className="cs-cta-title">Have a Rails app that needs similar work?</h2>
               <p className="cs-text">
-                I help SaaS teams speed up and scale their Rails apps and ship AI features that work.
+                I take on remote contract work. Tell me about your project.
               </p>
             </div>
             <div className="cs-cta-actions">
