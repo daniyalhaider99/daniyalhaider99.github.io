@@ -61,6 +61,14 @@
   font-size: var(--fs-lg);
 }
 
+.timeline-company a {
+  color: inherit;
+}
+
+.timeline-company a:hover {
+  color: var(--accent);
+}
+
 .timeline-context {
   margin-top: 0.15rem;
   font-family: var(--font-mono);

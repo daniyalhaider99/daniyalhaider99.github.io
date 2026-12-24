@@ -21,7 +21,15 @@ const Experience: React.FC = () => (
             <div className="timeline-card card-surface">
               <header className="timeline-head">
                 <div>
-                  <h3 className="timeline-company">{job.company}</h3>
+                  <h3 className="timeline-company">
+                    {job.url ? (
+                      <a href={job.url} target="_blank" rel="noopener noreferrer">
+                        {job.company}
+                      </a>
+                    ) : (
+                      job.company
+                    )}
+                  </h3>
                   <p className="timeline-context">{job.context}</p>
                 </div>
                 <ul className="timeline-roles">
@@ -40,13 +48,15 @@ const Experience: React.FC = () => (
                 ))}
               </ul>
 
-              <ul className="timeline-stack">
-                {job.stack.map((tech) => (
-                  <li key={tech} className="chip">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              {job.stack.length > 0 && (
+                <ul className="timeline-stack">
+                  {job.stack.map((tech) => (
+                    <li key={tech} className="chip">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </Reveal>
         ))}
