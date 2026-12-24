@@ -127,10 +127,7 @@
 }
 
 .hero-title-accent {
-  background: linear-gradient(100deg, var(--primary-soft), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--primary-soft);
 }
 
 .hero-desc {

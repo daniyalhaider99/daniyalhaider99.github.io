@@ -20,8 +20,7 @@ const Services: React.FC = () => (
         <span className="section-eyebrow">Services</span>
         <h2 className="section-title">How I Can Help</h2>
         <p className="section-sub">
-          Contract work for SaaS teams with a Rails app that needs to be faster, more reliable, or
-          smarter.
+          I take on remote contract work. These are the things I am usually hired for.
         </p>
       </Reveal>
 

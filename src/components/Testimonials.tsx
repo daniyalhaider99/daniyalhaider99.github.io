@@ -27,7 +27,7 @@ const Testimonials: React.FC = () => {
           <span className="section-eyebrow">Testimonials</span>
           <h2 className="section-title">What People Say</h2>
           <p className="section-sub">
-            Recommendations from engineers, managers, and collaborators I have worked alongside.
+            Recommendations from people I have worked with.
           </p>
         </Reveal>
 

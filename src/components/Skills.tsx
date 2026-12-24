@@ -10,7 +10,7 @@ import {
   FaSitemap,
 } from 'react-icons/fa';
 import Reveal from './Reveal';
-import { featuredSkills, skillGroups, SkillGroup } from '../data/skills';
+import { skillGroups, SkillGroup } from '../data/skills';
 import './Skills.css';
 
 const ICONS: Record<SkillGroup['icon'], React.ReactElement> = {
@@ -31,19 +31,10 @@ const Skills: React.FC = () => (
         <span className="section-eyebrow">Skills</span>
         <h2 className="section-title">Technologies I Work With</h2>
         <p className="section-sub">
-          A backend-first toolkit built around Ruby on Rails, production infrastructure, and
-          LLM-powered systems.
+          What I use day to day, grouped by area.
         </p>
       </Reveal>
 
-      {/* Featured strip — the five-second scan. */}
-      <Reveal delay={80} className="skills-featured">
-        {featuredSkills.map((skill) => (
-          <span key={skill} className="chip chip-accent skills-featured-chip">
-            {skill}
-          </span>
-        ))}
-      </Reveal>
 
       <div className="skills-grid">
         {skillGroups.map((group, i) => (
