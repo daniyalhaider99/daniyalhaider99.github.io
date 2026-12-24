@@ -5,6 +5,6 @@
 export const roleTexts = [
   'Ruby on Rails Engineer',
   'Backend Engineer',
-  'AI & LLM Engineer',
-  'DevOps Engineer'
+  'Performance Engineer',
+  'AI Integration Engineer'
 ];

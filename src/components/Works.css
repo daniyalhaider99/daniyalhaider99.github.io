@@ -3,6 +3,8 @@
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  /* Let the smaller cards backfill the gaps beside the 2-column featured ones. */
+  grid-auto-flow: row dense;
   gap: var(--sp-5);
   align-items: start;
 }
@@ -118,6 +120,10 @@
 }
 
 /* --- Expandable detail panel --------------------------------------------- */
+
+.project-details[hidden] {
+  display: none;
+}
 
 .project-details {
   display: flex;

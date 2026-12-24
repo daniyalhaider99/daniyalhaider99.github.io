@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://daniyalhaider99.github.io/my-portfolio/sitemap.xml
+Sitemap: https://daniyalhaider99.github.io/sitemap.xml

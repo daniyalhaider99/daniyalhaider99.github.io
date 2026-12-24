@@ -16,6 +16,8 @@
   /* --- Brand ------------------------------------------------------------ */
   --primary: #7b6cf6;
   --primary-soft: #9b8ffa;
+  /* Darker start for filled-button gradients: keeps white text ≥4.5:1. */
+  --primary-strong: #6a5be8;
   --primary-deep: #5749a2;
   --accent: #3ec6ff;
   --accent-deep: #1f9fd6;
@@ -30,7 +32,8 @@
   /* --- Text ------------------------------------------------------------- */
   --text: #f2f5fa;
   --text-muted: #a9b4c7;
-  --text-dim: #7c8798;
+  /* ≥4.5:1 on --bg, --surface and --surface-2 (WCAG AA for small text). */
+  --text-dim: #8a95a7;
 
   /* --- Type scale (fluid) ----------------------------------------------- */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -266,7 +269,7 @@ ul {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  background: linear-gradient(135deg, var(--primary-strong), var(--primary-deep));
   color: #fff;
   box-shadow: 0 6px 20px rgba(123, 108, 246, 0.28);
 }

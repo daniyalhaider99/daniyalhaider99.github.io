@@ -99,7 +99,7 @@
   margin-left: var(--sp-2);
   padding: 0.5rem 1.1rem;
   border-radius: var(--r-pill);
-  background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  background: linear-gradient(135deg, var(--primary-strong), var(--primary-deep));
   color: #fff;
   font-weight: 600;
   box-shadow: 0 4px 14px rgba(123, 108, 246, 0.3);

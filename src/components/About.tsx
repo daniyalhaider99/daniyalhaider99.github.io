@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FaCode, FaRocket } from 'react-icons/fa';
+import { FaCode, FaRocket, FaBolt } from 'react-icons/fa';
 import Reveal from './Reveal';
 import { roleTexts } from '../data/about';
 import { projects } from '../data/projects';
@@ -55,7 +55,8 @@ const About: React.FC = () => {
   // from the data file — so they can't drift out of date.
   const stats = [
     { icon: <FaCode />, value: `${years}+`, label: 'Years of Experience' },
-    { icon: <FaRocket />, value: `${projects.length}`, label: 'Production Systems Shipped' },
+    { icon: <FaRocket />, value: `${projects.length}`, label: 'Production Projects Delivered' },
+    { icon: <FaBolt />, value: '~30d → 4–5h', label: 'Data migration runtime, rewritten in native SQL' },
   ];
 
   return (
@@ -64,7 +65,7 @@ const About: React.FC = () => {
         <Reveal className="about-copy">
           <span className="section-eyebrow">About</span>
           <h2 className="about-title">
-            A Passionate
+            Senior
             <span className="about-typed">
               {displayText}
               <span className="about-cursor" aria-hidden="true" />
@@ -72,13 +73,20 @@ const About: React.FC = () => {
           </h2>
 
           <p className="about-text">
-            Since writing my first line of code, I have been passionate about creating innovative,
-            user-centric software. I thrive on exploring new technologies, collaborating with
-            talented teams, and building applications that combine functionality with thoughtful
-            design. Whether through pair programming, code reviews, or creative brainstorming, I
-            believe collaboration is essential to delivering exceptional results. Outside of coding,
-            I recharge through photography, reading, and spending time in nature—activities that
-            inspire my creativity and broaden my perspective.
+            I have spent {years}+ years building, fixing and scaling production Ruby on Rails apps.
+            Most of my work sits where an app gets slow or its data gets big: eliminating N+1
+            queries, untangling background jobs, tuning PostgreSQL and MySQL, and adding CloudWatch
+            alarms so problems surface before users notice them.
+          </p>
+          <p className="about-text">
+            At Dubizzle Labs I rewrote a large data migration in native SQL and cut its runtime from
+            roughly 30 days to 4–5 hours. At Infinikorn I led backend delivery across Rails 7 and 8
+            projects, took part in a Rails 7 → 8 upgrade, and built an AI ingestion pipeline that
+            turned a manual contract-processing workflow into a single review-and-import step.
+          </p>
+          <p className="about-text">
+            I use Claude Code daily, care about clean code reviews, and work remotely with
+            international teams from Lahore, Pakistan.
           </p>
         </Reveal>
 

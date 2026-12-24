@@ -8,6 +8,7 @@ import './Works.css';
 const monogram = (name: string) =>
   name
     .split(/\s+/)
+    .filter((word) => /^[a-z0-9]/i.test(word))
     .slice(0, 2)
     .map((word) => word[0])
     .join('')
@@ -172,8 +173,8 @@ const Works: React.FC = () => {
           <span className="section-eyebrow">Work</span>
           <h2 className="section-title">Featured Projects</h2>
           <p className="section-sub">
-            Production platforms I have built and shipped — spanning EdTech, HealthTech, FinTech,
-            sports analytics, and large-scale CRM.
+            Production platforms I have built, scaled and maintained — AI pipelines, EdTech,
+            HealthTech, FinTech, events and large-scale CRM.
           </p>
         </Reveal>
 

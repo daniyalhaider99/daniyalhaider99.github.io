@@ -5,14 +5,14 @@ import './Home.css';
 
 /** Text, not logos — no extra network requests above the fold. */
 const HERO_STACK = [
-  'Ruby on Rails',
+  'Ruby on Rails 7 & 8',
   'PostgreSQL',
   'Redis',
-  'Docker',
+  'Sidekiq',
+  'Hotwire',
   'Kubernetes',
   'AWS',
-  'OpenAI',
-  'Claude',
+  'LLM Integration',
 ];
 
 const Home: React.FC = () => (
@@ -24,35 +24,40 @@ const Home: React.FC = () => (
       <div className="hero-content">
         <p className="hero-status">
           <span className="hero-status-dot" aria-hidden="true" />
-          Open for new projects
+          Available for remote contract work
         </p>
 
         <h1 className="hero-title">
-          Crafting scalable
+          Faster Rails apps.
           <br />
-          <span className="hero-title-accent">web solutions</span>
+          <span className="hero-title-accent">AI features that work.</span>
         </h1>
 
         <p className="hero-role">
-          {site.role} <span className="hero-role-sep">·</span> Ruby on Rails &amp; AI
+          {site.role} <span className="hero-role-sep">·</span> {site.location}
         </p>
 
         <p className="hero-desc">
-          Showcasing clean code, powerful back-end systems, and user-focused web applications built
-          with expertise in Ruby on Rails. Explore projects that deliver performance, security, and
-          scalability.
+          I help SaaS teams speed up and scale their Ruby on Rails apps: slow queries, N+1s,
+          background jobs piling up, PostgreSQL schemas, and Kubernetes and AWS deployments. I also
+          ship LLM features into existing Rails products without a rewrite.
         </p>
 
         <div className="hero-actions">
-          <a className="btn btn-primary" href="#projects">
-            View my work <FaArrowDown aria-hidden="true" />
+          <a className="btn btn-primary" href="#contact">
+            Start a project <FaArrowDown aria-hidden="true" />
           </a>
-          <a className="btn btn-ghost" href={site.resume} download={site.resumeFilename}>
-            <FaFileDownload aria-hidden="true" /> Download résumé
+          <a className="btn btn-ghost" href="#projects">
+            View my work
           </a>
         </div>
 
         <ul className="hero-socials">
+          <li>
+            <a href={site.resume} download={site.resumeFilename} aria-label="Download résumé (PDF)">
+              <FaFileDownload />
+            </a>
+          </li>
           <li>
             <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
               <FaGithub />
@@ -91,8 +96,8 @@ const Home: React.FC = () => (
               alt={`${site.name}, ${site.role}`}
               width={1200}
               height={1463}
-              /* This is the LCP element — load it eagerly, at high priority. */
-              fetchPriority="high"
+              /* LCP element; the preload in index.html already fetches it at
+                 high priority (fetchPriority as a prop needs React 19). */
               decoding="async"
               className="hero-portrait-img"
             />

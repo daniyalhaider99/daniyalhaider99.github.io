@@ -136,9 +136,10 @@
   box-shadow: 0 0 0 3px var(--primary-a20);
 }
 
-/* Only flag invalid fields after the user has actually typed something. */
-.field input:not(:placeholder-shown):invalid,
-.field textarea:not(:placeholder-shown):invalid {
+/* Only flag invalid fields after the user has interacted with them. Older
+   browsers without :user-invalid simply skip the red border. */
+.field input:user-invalid,
+.field textarea:user-invalid {
   border-color: #e5645f;
 }
 

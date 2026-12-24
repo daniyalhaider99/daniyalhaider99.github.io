@@ -43,6 +43,7 @@
 
 .about-text {
   max-width: 38rem;
+  margin-bottom: var(--sp-4);
   font-size: var(--fs-md);
   line-height: var(--lh-normal);
 }

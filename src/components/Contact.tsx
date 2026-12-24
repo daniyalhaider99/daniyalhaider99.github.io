@@ -53,9 +53,9 @@ const Contact: React.FC = () => {
       <div className="container-x">
         <Reveal className="section-head is-centered">
           <span className="section-eyebrow">Contact</span>
-          <h2 className="section-title">Let&apos;s Connect</h2>
+          <h2 className="section-title">Get in Touch</h2>
           <p className="section-sub">
-            Open for new projects. Tell me what you are building and I will get back to you.
+            Have a Rails app that needs to be faster or smarter? Tell me what you are building and I will get back to you.
           </p>
         </Reveal>
 
