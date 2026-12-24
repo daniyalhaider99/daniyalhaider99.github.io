@@ -119,87 +119,6 @@
   gap: 0.4rem;
 }
 
-/* --- Expandable detail panel --------------------------------------------- */
-
-.project-details[hidden] {
-  display: none;
-}
-
-.project-details {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--border);
-  animation: project-expand 320ms var(--ease);
-}
-
-@keyframes project-expand {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
-.project-detail-title {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: var(--sp-2);
-}
-
-.project-detail-text {
-  font-size: var(--fs-sm);
-  line-height: var(--lh-normal);
-}
-
-.project-detail-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-
-.project-detail-list li {
-  position: relative;
-  padding-left: 1.1rem;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-snug);
-  color: var(--text-muted);
-}
-
-.project-detail-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--primary);
-}
-
-.project-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: var(--sp-2);
-}
-
-.project-shot {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--border);
-  transition: transform var(--t-base), border-color var(--t-base);
-}
-
-.project-shot:hover {
-  transform: scale(1.03);
-  border-color: var(--primary-a40);
-}
-
 /* --- Footer -------------------------------------------------------------- */
 
 .project-footer {
@@ -217,32 +136,51 @@
   gap: var(--sp-2);
 }
 
-.project-toggle {
+.project-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   margin-left: auto;
-  padding: 0.35rem 0;
-  background: none;
-  border: none;
-  font: inherit;
   font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--text-dim);
-  cursor: pointer;
-  transition: color var(--t-fast);
+  color: var(--primary-soft);
+  transition: color var(--t-fast), gap var(--t-base);
 }
 
-.project-toggle:hover {
+.project-card.has-case-study:hover .project-cta {
   color: var(--accent);
+  gap: 0.65rem;
 }
 
-.project-toggle-icon {
-  transition: transform var(--t-base);
+/* Stretched link: the card is one big target; real buttons sit above it. */
+.project-stretched-link {
+  color: inherit;
 }
 
-.project-toggle.is-open .project-toggle-icon {
-  transform: rotate(180deg);
+.project-stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.project-stretched-link:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.project-stretched-link:focus-visible) {
+  outline: 2px solid var(--primary-soft);
+  outline-offset: 3px;
+}
+
+.project-links {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card.has-case-study {
+  cursor: pointer;
 }
 
 @media (max-width: 480px) {

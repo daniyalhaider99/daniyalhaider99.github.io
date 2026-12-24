@@ -7,9 +7,9 @@ import Services from './components/Services';
 import Works from './components/Works';
 import Experience from './components/Experience';
 import Testimonials from './components/Testimonials';
+import Faq from './components/Faq';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import './styles/theme.css';
 
 const App: React.FC = () => (
   <>
@@ -25,6 +25,7 @@ const App: React.FC = () => (
       <Experience />
       <Skills />
       <Testimonials />
+      <Faq />
       <Contact />
     </main>
     <Footer />

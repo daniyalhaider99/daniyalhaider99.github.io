@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { FaGithub, FaExternalLinkAlt, FaChevronDown, FaLink } from 'react-icons/fa';
+import React from 'react';
+import { FaGithub, FaExternalLinkAlt, FaArrowRight, FaLink } from 'react-icons/fa';
 import Reveal from './Reveal';
-import { projects, Project } from '../data/projects';
+import { projects, Project, hasCaseStudy, caseStudyPath } from '../data/projects';
 import './Works.css';
 
 /** Initials for projects that have no logo asset yet. */
@@ -14,47 +14,18 @@ const monogram = (name: string) =>
     .join('')
     .toUpperCase();
 
-/** A titled bullet list that renders nothing when the field is absent. */
-const DetailList: React.FC<{ title: string; items?: string[] }> = ({ title, items }) => {
-  if (!items?.length) return null;
-  return (
-    <div className="project-detail-block">
-      <h4 className="project-detail-title">{title}</h4>
-      <ul className="project-detail-list">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
 const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
-  const [open, setOpen] = useState(false);
-
-  const {
-    slug, name, description, imageUrl, domain, featured,
-    problemSolved, keyFeatures, technologies, architectureHighlights,
-    businessImpact, contributions, github, liveDemo, links, gallery,
-  } = project;
-
-  // Only offer the expander when there is genuinely more to show.
-  const hasDetails = Boolean(
-    problemSolved ||
-      keyFeatures?.length ||
-      architectureHighlights?.length ||
-      businessImpact?.length ||
-      contributions?.length ||
-      gallery?.length,
-  );
-
-  const panelId = `project-panel-${slug}`;
+  const { slug, name, description, imageUrl, domain, featured, technologies, github, liveDemo, links } =
+    project;
+  const caseStudy = hasCaseStudy(project) ? caseStudyPath(slug) : null;
 
   return (
     <Reveal
       as="article"
       delay={Math.min(index, 5) * 70}
-      className={`project-card card-surface ${featured ? 'is-featured' : ''}`}
+      className={`project-card card-surface ${featured ? 'is-featured' : ''} ${
+        caseStudy ? 'has-case-study' : ''
+      }`}
     >
       <div className="project-head">
         <div className={`project-logo ${imageUrl ? '' : 'is-monogram'}`}>
@@ -65,7 +36,16 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
           )}
         </div>
         <div className="project-heading-text">
-          <h3 className="project-name">{name}</h3>
+          <h3 className="project-name">
+            {/* Stretched link: the whole card opens the case study. */}
+            {caseStudy ? (
+              <a href={caseStudy} className="project-stretched-link">
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </h3>
           {domain && <span className="project-domain">{domain}</span>}
         </div>
       </div>
@@ -82,80 +62,41 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
         </ul>
       )}
 
-      {hasDetails && (
-        <div id={panelId} className="project-details" hidden={!open}>
-          {problemSolved && (
-            <div className="project-detail-block">
-              <h4 className="project-detail-title">Problem Solved</h4>
-              <p className="project-detail-text">{problemSolved}</p>
-            </div>
-          )}
+      {(caseStudy || github || liveDemo || links?.length) && (
+        <div className="project-footer">
+          <div className="project-links">
+            {github && (
+              <a className="btn btn-ghost btn-sm" href={github} target="_blank" rel="noopener noreferrer">
+                <FaGithub aria-hidden="true" /> Code
+                <span className="sr-only">— {name} source on GitHub</span>
+              </a>
+            )}
+            {liveDemo && (
+              <a className="btn btn-primary btn-sm" href={liveDemo} target="_blank" rel="noopener noreferrer">
+                <FaExternalLinkAlt aria-hidden="true" /> Live Demo
+                <span className="sr-only">— {name}</span>
+              </a>
+            )}
+            {links?.map((link) => (
+              <a
+                key={link.href}
+                className="btn btn-ghost btn-sm"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaLink aria-hidden="true" /> {link.label}
+              </a>
+            ))}
+          </div>
 
-          <DetailList title="Key Features" items={keyFeatures} />
-          <DetailList title="Architecture Highlights" items={architectureHighlights} />
-          <DetailList title="Business Impact" items={businessImpact} />
-          <DetailList title="My Contributions" items={contributions} />
-
-          {!!gallery?.length && (
-            <div className="project-detail-block">
-              <h4 className="project-detail-title">Screenshots</h4>
-              <div className="project-gallery">
-                {gallery.map((shot) => (
-                  <img
-                    key={shot.src}
-                    src={shot.src}
-                    alt={shot.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="project-shot"
-                  />
-                ))}
-              </div>
-            </div>
+          {caseStudy && (
+            <span className="project-cta" aria-hidden="true">
+              Read case study <FaArrowRight />
+            </span>
           )}
         </div>
       )}
-
-      <div className="project-footer">
-        <div className="project-links">
-          {github && (
-            <a className="btn btn-ghost btn-sm" href={github} target="_blank" rel="noopener noreferrer">
-              <FaGithub aria-hidden="true" /> Code
-              <span className="sr-only">— {name} source on GitHub</span>
-            </a>
-          )}
-          {liveDemo && (
-            <a className="btn btn-primary btn-sm" href={liveDemo} target="_blank" rel="noopener noreferrer">
-              <FaExternalLinkAlt aria-hidden="true" /> Live Demo
-              <span className="sr-only">— {name}</span>
-            </a>
-          )}
-          {links?.map((link) => (
-            <a
-              key={link.href}
-              className="btn btn-ghost btn-sm"
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaLink aria-hidden="true" /> {link.label}
-            </a>
-          ))}
-        </div>
-
-        {hasDetails && (
-          <button
-            type="button"
-            className={`project-toggle ${open ? 'is-open' : ''}`}
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls={panelId}
-          >
-            {open ? 'Show less' : 'View details'}
-            <FaChevronDown className="project-toggle-icon" aria-hidden="true" />
-          </button>
-        )}
-      </div>
     </Reveal>
   );
 };
