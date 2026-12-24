@@ -53,7 +53,7 @@ const person = {
   url: abs('/'),
   image: abs('/headshot.jpg'),
   email: `mailto:${site.email}`,
-  sameAs: [site.github, site.linkedin],
+  sameAs: [site.github, site.linkedin, site.upwork],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Lahore',
@@ -238,6 +238,7 @@ export const llmsTxt = (): string => {
     `- [Portfolio](${abs('/')}): services, projects, experience and contact`,
     `- [GitHub](${site.github})`,
     `- [LinkedIn](${site.linkedin})`,
+    `- [Upwork](${site.upwork})`,
     `- Email: ${site.email}`,
     '',
     '## Experience',

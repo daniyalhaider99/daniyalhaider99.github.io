@@ -7,6 +7,7 @@ export const site = {
   email: 'daniyalhaider99@gmail.com',
   github: 'https://github.com/daniyalhaider99',
   linkedin: 'https://www.linkedin.com/in/daniyal-haider-93b88b219/',
+  upwork: 'https://www.upwork.com/freelancers/~0110e640d2e8e8c42b',
   resume: '/resume.pdf',
   /** Filename the browser saves the résumé as, rather than a bare "resume.pdf". */
   resumeFilename: 'Daniyal-Haider-Resume.pdf',
