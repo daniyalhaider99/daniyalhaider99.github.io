@@ -165,3 +165,11 @@ export const projects: Project[] = [
     domain: 'Consumer SaaS',
   },
 ];
+
+/** Projects with enough substance get their own crawlable case-study page. */
+export const hasCaseStudy = (p: Project) =>
+  Boolean(p.problemSolved || p.keyFeatures?.length || p.contributions?.length || p.businessImpact?.length);
+
+export const caseStudyPath = (slug: string) => `/projects/${slug}/`;
+
+export const caseStudies = projects.filter(hasCaseStudy);

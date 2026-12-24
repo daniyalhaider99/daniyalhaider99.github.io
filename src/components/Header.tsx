@@ -4,7 +4,8 @@ import { navItems } from '../data/header';
 import { site } from '../data/site';
 import './Header.css';
 
-const SECTION_IDS = navItems.filter((i) => !i.isContact).map((i) => i.href.slice(1));
+const sectionId = (href: string) => href.split('#')[1] ?? '';
+const SECTION_IDS = navItems.filter((i) => !i.isContact).map((i) => sectionId(i.href));
 
 const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -60,7 +61,7 @@ const Header: React.FC = () => {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container-x header-inner">
-        <a href="#home" className="brand" onClick={() => setMenuOpen(false)}>
+        <a href="/" className="brand" onClick={() => setMenuOpen(false)}>
           DANIYAL<span className="brand-accent">HAIDER</span>
         </a>
 
@@ -82,7 +83,7 @@ const Header: React.FC = () => {
         >
           <ul className="nav-list">
             {navItems.map((item) => {
-              const id = item.href.slice(1);
+              const id = sectionId(item.href);
               return (
                 <li key={item.href}>
                   <a

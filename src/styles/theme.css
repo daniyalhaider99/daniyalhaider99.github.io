@@ -1,39 +1,40 @@
 /* ==========================================================================
    Design tokens
    Single source of truth for colour, type, spacing, radius, elevation.
-   Palette is the existing one: deep navy base, violet primary, cyan accent.
+   Palette: near-black base, ruby red primary, warm ember accent.
    ========================================================================== */
 
 :root {
   /* --- Surfaces --------------------------------------------------------- */
-  --bg: #171c26;
-  --surface: #1e2432;
-  --surface-2: #232b3b;
-  --surface-3: #2b3447;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --bg: #0f1014;
+  --surface: #16181e;
+  --surface-2: #1c1f27;
+  --surface-3: #262a34;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
 
-  /* --- Brand ------------------------------------------------------------ */
-  --primary: #7b6cf6;
-  --primary-soft: #9b8ffa;
-  /* Darker start for filled-button gradients: keeps white text ≥4.5:1. */
-  --primary-strong: #6a5be8;
-  --primary-deep: #5749a2;
-  --accent: #3ec6ff;
-  --accent-deep: #1f9fd6;
+  /* --- Brand: ruby red + warm ember ------------------------------------ */
+  --primary: #e5484d;
+  /* Text-safe tint: ≥4.5:1 on --bg and --surface. */
+  --primary-soft: #ff7b7f;
+  /* Filled-button start: keeps white text ≥4.5:1. */
+  --primary-strong: #c4262d;
+  --primary-deep: #8f1d22;
+  --accent: #ffad7a;
+  --accent-deep: #e8854a;
 
   /* Tinted washes, used for badge fills and glows. */
-  --primary-a10: rgba(123, 108, 246, 0.1);
-  --primary-a20: rgba(123, 108, 246, 0.2);
-  --primary-a40: rgba(123, 108, 246, 0.4);
-  --accent-a10: rgba(62, 198, 255, 0.1);
-  --accent-a20: rgba(62, 198, 255, 0.2);
+  --primary-a10: rgba(229, 72, 77, 0.1);
+  --primary-a20: rgba(229, 72, 77, 0.2);
+  --primary-a40: rgba(229, 72, 77, 0.4);
+  --accent-a10: rgba(255, 173, 122, 0.1);
+  --accent-a20: rgba(255, 173, 122, 0.2);
 
   /* --- Text ------------------------------------------------------------- */
-  --text: #f2f5fa;
-  --text-muted: #a9b4c7;
+  --text: #f4f4f6;
+  --text-muted: #b0b3bd;
   /* ≥4.5:1 on --bg, --surface and --surface-2 (WCAG AA for small text). */
-  --text-dim: #8a95a7;
+  --text-dim: #8e929d;
 
   /* --- Type scale (fluid) ----------------------------------------------- */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -79,7 +80,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
   --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.42);
-  --glow: 0 0 0 1px var(--primary-a40), 0 12px 40px rgba(123, 108, 246, 0.22);
+  --glow: 0 0 0 1px var(--primary-a40), 0 12px 40px rgba(229, 72, 77, 0.22);
 
   /* --- Motion ----------------------------------------------------------- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -291,12 +292,12 @@ ul {
 .btn-primary {
   background: linear-gradient(135deg, var(--primary-strong), var(--primary-deep));
   color: #fff;
-  box-shadow: 0 6px 20px rgba(123, 108, 246, 0.28);
+  box-shadow: 0 6px 20px rgba(229, 72, 77, 0.28);
 }
 
 .btn-primary:hover {
   color: #fff;
-  box-shadow: 0 10px 30px rgba(123, 108, 246, 0.45);
+  box-shadow: 0 10px 30px rgba(229, 72, 77, 0.45);
   transform: translateY(-2px);
 }
 
