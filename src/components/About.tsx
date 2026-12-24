@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FaCode, FaRocket, FaBolt } from 'react-icons/fa';
+import { FaCode, FaRocket } from 'react-icons/fa';
 import Reveal from './Reveal';
 import { roleTexts } from '../data/about';
 import { projects } from '../data/projects';
@@ -56,7 +56,6 @@ const About: React.FC = () => {
   const stats = [
     { icon: <FaCode />, value: `${years}+`, label: 'Years of Experience' },
     { icon: <FaRocket />, value: `${projects.length}`, label: 'Production Projects Delivered' },
-    { icon: <FaBolt />, value: '~30d → 4–5h', label: 'Data migration runtime, rewritten in native SQL' },
   ];
 
   return (
