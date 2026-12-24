@@ -21,7 +21,7 @@ export const experience: Experience[] = [
     company: 'Tandvacature',
     url: 'https://tandvacature.nl',
     context: 'Remote · Europe',
-    roles: [{ title: 'Lead Software Engineer', period: 'Nov 2024 – Present' }],
+    roles: [{ title: 'Lead Software Engineer', period: 'Sep 2026 – Present' }],
     highlights: [
       'Lead engineer on Tandvacature, the Dutch job platform for dental care, listing vacancies for dentists, dental hygienists and assistants across the Netherlands.',
       'Working remotely with a European team.',
