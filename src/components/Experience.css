@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   gap: var(--sp-5);
-  max-width: 920px;
+  max-width: min(100%, 1100px);
   margin: 0 auto;
   padding: 0 0 0 2rem;
   list-style: none;

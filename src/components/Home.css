@@ -296,3 +296,18 @@
     gap: var(--sp-2) var(--sp-4);
   }
 }
+
+/* Wide screens: let the hero breathe to match the wider container. */
+@media (min-width: 1680px) {
+  .hero-title {
+    font-size: 4.5rem;
+  }
+
+  .hero-desc {
+    max-width: 38rem;
+  }
+
+  .hero-portrait-frame {
+    width: min(480px, 100%);
+  }
+}
