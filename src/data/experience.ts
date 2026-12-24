@@ -5,6 +5,8 @@ export interface Role {
 
 export interface Experience {
   company: string;
+  /** Optional company site; makes the company name a link. */
+  url?: string;
   /** Short context shown under the company name. */
   context: string;
   /** Most recent role first. */
@@ -16,14 +18,15 @@ export interface Experience {
 /** Mirrors the Dec 2026 résumé — update both together. */
 export const experience: Experience[] = [
   {
-    company: 'Upwork',
-    context: 'Freelance · Remote',
-    roles: [{ title: 'Freelance Ruby on Rails Engineer', period: 'Nov 2024 – Present' }],
+    company: 'Tandvacature',
+    url: 'https://tandvacature.nl',
+    context: 'Remote · Europe',
+    roles: [{ title: 'Lead Software Engineer', period: 'Nov 2024 – Present' }],
     highlights: [
-      'Short, focused engagements for international clients, including a 3–4 week Rails engagement for a US matchmaking platform.',
-      'Built the Data Viridian company website in React and TypeScript.',
+      'Lead engineer on Tandvacature, the Dutch job platform for dental care, listing vacancies for dentists, dental hygienists and assistants across the Netherlands.',
+      'Working remotely with a European team.',
     ],
-    stack: ['Ruby on Rails', 'React', 'TypeScript'],
+    stack: [],
   },
   {
     company: 'Infinikorn',
