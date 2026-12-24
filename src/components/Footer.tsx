@@ -1,26 +1,46 @@
 import React from 'react';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import './Footer.css'
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowUp } from 'react-icons/fa';
+import { site } from '../data/site';
+import './Footer.css';
 
-const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <footer className="py-4">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-12 col-md-6 text-center text-md-start mb-3 mb-md-0">
-            <span style={{ color: 'white' }}>DANIYAL</span>
-            <span style={{ color: '#0d6efd' }}> HAIDER</span>
-          </div>
-          <div className="col-12 col-md-6 text-center text-md-end">
-            <p className="mb-0 d-inline-block me-2">All Rights Reserved</p>
-            <span>&copy; {currentYear}</span>
-          </div>
-        </div>
+const Footer: React.FC = () => (
+  <footer className="site-footer">
+    <div className="container-x footer-inner">
+      <div className="footer-brand">
+        <a href="#home" className="brand">
+          DANIYAL<span className="brand-accent">HAIDER</span>
+        </a>
+        <p className="footer-tagline">{site.tagline}</p>
       </div>
-    </footer>
-  );
-};
+
+      <ul className="footer-socials">
+        <li>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <FaGithub />
+          </a>
+        </li>
+        <li>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <FaLinkedin />
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`} aria-label={`Email ${site.name}`}>
+            <FaEnvelope />
+          </a>
+        </li>
+      </ul>
+
+      <div className="footer-meta">
+        <p className="footer-copy">
+          &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+        </p>
+        <a href="#home" className="footer-top">
+          Back to top <FaArrowUp aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

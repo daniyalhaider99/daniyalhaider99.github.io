@@ -1,27 +1,43 @@
 import React from 'react';
-import 'animate.css';
+import { FaTachometerAlt, FaDatabase, FaCubes, FaPlug, FaBrain, FaCloud } from 'react-icons/fa';
+import Reveal from './Reveal';
+import { services, Service } from '../data/services';
 import './Services.css';
-import { services } from '../data/services';
+
+const ICONS: Record<Service['icon'], React.ReactElement> = {
+  performance: <FaTachometerAlt />,
+  database: <FaDatabase />,
+  features: <FaCubes />,
+  api: <FaPlug />,
+  ai: <FaBrain />,
+  cloud: <FaCloud />,
+};
 
 const Services: React.FC = () => (
-  <div className="container">
-    <section id="services" className="animate__animated animate__fadeIn">
-      <h1 className="section-title text-center">SERVICES</h1>
+  <section id="services" className="section">
+    <div className="container-x">
+      <Reveal className="section-head is-centered">
+        <span className="section-eyebrow">Services</span>
+        <h2 className="section-title">How I Can Help</h2>
+        <p className="section-sub">
+          Contract work for SaaS teams with a Rails app that needs to be faster, more reliable, or
+          smarter.
+        </p>
+      </Reveal>
+
       <div className="services-grid">
-        {services.map((service, index) => (
-          <div key={index} className="service-card">
-            <div className="service-content">
-              <div className="service-header">
-                <img src={service.image} alt={service.title} className="service-image" />
-                <h3>{service.title}</h3>
-              </div>
-              <p>{service.description}</p>
+        {services.map((service, i) => (
+          <Reveal key={service.title} delay={i * 70} className="service-card card-surface">
+            <div className="service-icon" aria-hidden="true">
+              {ICONS[service.icon]}
             </div>
-          </div>
+            <h3 className="service-title">{service.title}</h3>
+            <p className="service-desc">{service.description}</p>
+          </Reveal>
         ))}
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 );
 
 export default Services;

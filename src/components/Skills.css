@@ -1,0 +1,84 @@
+/* --- Featured strip ------------------------------------------------------ */
+
+.skills-featured {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  max-width: 56rem;
+  margin: 0 auto var(--sp-8);
+}
+
+.skills-featured-chip {
+  padding: 0.45rem 0.9rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.skills-featured-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-a20);
+  transform: translateY(-2px);
+}
+
+/* --- Category grid -------------------------------------------------------- */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--sp-4);
+}
+
+.skills-card {
+  padding: var(--sp-5);
+}
+
+.skills-card:hover {
+  transform: none; /* A grid of lifting cards is noisy; keep these still. */
+  box-shadow: var(--shadow-md);
+}
+
+.skills-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  background: var(--primary-a10);
+  border: 1px solid var(--primary-a20);
+  color: var(--primary-soft);
+  font-size: 1rem;
+}
+
+.skills-card-title {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-card {
+    padding: var(--sp-4);
+  }
+}

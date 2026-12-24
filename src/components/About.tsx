@@ -1,31 +1,44 @@
-import 'animate.css';
-import React, { useEffect, useState, useMemo } from 'react';
-import './About.css';
+import React, { useEffect, useMemo, useState } from 'react';
+import { FaCode, FaRocket, FaBolt } from 'react-icons/fa';
+import Reveal from './Reveal';
 import { roleTexts } from '../data/about';
+import { projects } from '../data/projects';
+import './About.css';
+
+const CAREER_START = new Date(2022, 6, 20);
+
+/** Full years since the start date — rolls over on the anniversary, not on Jan 1. */
+const yearsOfExperience = () => {
+  const now = new Date();
+  let years = now.getFullYear() - CAREER_START.getFullYear();
+  const monthDelta = now.getMonth() - CAREER_START.getMonth();
+  if (monthDelta < 0 || (monthDelta === 0 && now.getDate() < CAREER_START.getDate())) {
+    years -= 1;
+  }
+  return years;
+};
 
 const About: React.FC = () => {
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [textIndex, setTextIndex] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
-  const [_showCursor, setShowCursor] = useState(true);
 
   useEffect(() => {
     const currentText = roleTexts[textIndex];
-    const shouldDelete = isDeleting;
     const currentLength = displayText.length;
 
     const handleTyping = () => {
-      if (!shouldDelete && currentLength < currentText.length) {
+      if (!isDeleting && currentLength < currentText.length) {
         setDisplayText(currentText.slice(0, currentLength + 1));
         setTypingSpeed(150);
-      } else if (shouldDelete && currentLength > 0) {
+      } else if (isDeleting && currentLength > 0) {
         setDisplayText(currentText.slice(0, currentLength - 1));
         setTypingSpeed(50);
-      } else if (!shouldDelete && currentLength === currentText.length) {
+      } else if (!isDeleting && currentLength === currentText.length) {
         setTypingSpeed(2000);
         setIsDeleting(true);
-      } else if (shouldDelete && currentLength === 0) {
+      } else if (isDeleting && currentLength === 0) {
         setIsDeleting(false);
         setTextIndex((textIndex + 1) % roleTexts.length);
         setTypingSpeed(1000);
@@ -36,52 +49,58 @@ const About: React.FC = () => {
     return () => clearTimeout(timer);
   }, [displayText, isDeleting, textIndex, typingSpeed]);
 
-  useEffect(() => {
-    const cursorInterval = setInterval(() => {
-      setShowCursor(prev => !prev);
-    }, 500);
+  const years = useMemo(yearsOfExperience, []);
 
-    return () => clearInterval(cursorInterval);
-  }, []);
-
-  const getYearsOfExperience = () => {
-    const start = new Date(2022, 6, 20);
-    const now = new Date();
-    let years = now.getFullYear() - start.getFullYear();
-    return years;
-  };
-
-  const years = useMemo(getYearsOfExperience, []);
+  // Both figures are derived, not asserted — years from the start date, projects
+  // from the data file — so they can't drift out of date.
+  const stats = [
+    { icon: <FaCode />, value: `${years}+`, label: 'Years of Experience' },
+    { icon: <FaRocket />, value: `${projects.length}`, label: 'Production Projects Delivered' },
+    { icon: <FaBolt />, value: '~30d → 4–5h', label: 'Data migration runtime, rewritten in native SQL' },
+  ];
 
   return (
-    <section id="about" className="animate__animated animate__fadeIn">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-md-6 animate__animated animate__fadeInLeft">
-            <div className="about-content">
-              <h1 className="big-text">A Passionate</h1>
-              <div className="animated-text">
-                {displayText}
-                <span className="cursor">|</span>
-              </div>
-              <p style={{ textAlign: 'left' }}>
-                Since writing my first line of code, I have been passionate about creating innovative, user-centric software. I thrive on exploring new technologies, collaborating with talented teams, and building applications that combine functionality with thoughtful design. Whether through pair programming, code reviews, or creative brainstorming, I believe collaboration is essential to delivering exceptional results. Outside of coding, I recharge through photography, reading, and spending time in nature—activities that inspire my creativity and broaden my perspective.
-              </p>
+    <section id="about" className="section">
+      <div className="container-x about-grid">
+        <Reveal className="about-copy">
+          <span className="section-eyebrow">About</span>
+          <h2 className="about-title">
+            Senior
+            <span className="about-typed">
+              {displayText}
+              <span className="about-cursor" aria-hidden="true" />
+            </span>
+          </h2>
+
+          <p className="about-text">
+            I have spent {years}+ years building, fixing and scaling production Ruby on Rails apps.
+            Most of my work sits where an app gets slow or its data gets big: eliminating N+1
+            queries, untangling background jobs, tuning PostgreSQL and MySQL, and adding CloudWatch
+            alarms so problems surface before users notice them.
+          </p>
+          <p className="about-text">
+            At Dubizzle Labs I rewrote a large data migration in native SQL and cut its runtime from
+            roughly 30 days to 4–5 hours. At Infinikorn I led backend delivery across Rails 7 and 8
+            projects, took part in a Rails 7 → 8 upgrade, and built an AI ingestion pipeline that
+            turned a manual contract-processing workflow into a single review-and-import step.
+          </p>
+          <p className="about-text">
+            I use Claude Code daily, care about clean code reviews, and work remotely with
+            international teams from Lahore, Pakistan.
+          </p>
+        </Reveal>
+
+        <Reveal delay={120} className="about-stats">
+          {stats.map((stat) => (
+            <div key={stat.label} className="stat-card card-surface">
+              <span className="stat-icon" aria-hidden="true">
+                {stat.icon}
+              </span>
+              <span className="stat-value">{stat.value}</span>
+              <span className="stat-label">{stat.label}</span>
             </div>
-          </div>
-          <div className="col-md-6">
-            <div className="stats-section animate__animated animate__fadeInRight">
-              <div className="stat-block">
-                <div className="stat-number">{years}+</div>
-                <div className="stat-label">Years of Experience</div>
-              </div>
-              <div className="stat-block">
-                <div className="stat-number">5+</div>
-                <div className="stat-label">Technologies Mastered</div>
-              </div>
-            </div>
-          </div>
-        </div>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

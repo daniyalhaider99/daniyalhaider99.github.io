@@ -1,0 +1,142 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 0 0 2rem;
+  list-style: none;
+}
+
+/* The rail. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.45rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--primary), var(--accent) 60%, transparent);
+  opacity: 0.55;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 1.6rem;
+  left: calc(-2rem + 0.45rem - 6px + 1px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--primary-soft);
+  box-shadow: 0 0 0 4px var(--primary-a10);
+}
+
+.timeline-item:first-child .timeline-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-a20);
+}
+
+.timeline-card {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-6);
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.timeline-company {
+  font-size: var(--fs-lg);
+}
+
+.timeline-context {
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.timeline-roles {
+  display: grid;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: right;
+}
+
+.timeline-roles li {
+  display: grid;
+}
+
+.timeline-role {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+}
+
+.timeline-highlights {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text-muted);
+}
+
+.timeline-highlights li::marker {
+  color: var(--primary-soft);
+}
+
+.timeline-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timeline::before {
+    left: 0.3rem;
+  }
+
+  .timeline-dot {
+    left: calc(-1.5rem + 0.3rem - 6px + 1px);
+  }
+
+  .timeline-card {
+    padding: var(--sp-5);
+  }
+
+  .timeline-roles {
+    text-align: left;
+  }
+}
