@@ -11,6 +11,8 @@ export interface Project {
   description: string;
   /** Logo path in /public. Omit it and the card falls back to a monogram tile. */
   imageUrl?: string;
+  /** Screenshot of the live product (960x600) used as the card image. Without one the card shows a logo cover. */
+  screenshot?: string;
   /** Optional short label rendered beside the logo, e.g. "EdTech". */
   domain?: string;
 
@@ -43,6 +45,7 @@ export const projects: Project[] = [
     description:
       'Dutch job platform for dental care, where practices post vacancies and candidates get matched to them. I work on the platform at app.tandvacature.nl and rebuilt the public website at tandvacature.nl.',
     imageUrl: '/tandvacature.svg',
+    screenshot: '/projects/tandvacature.jpg',
     domain: 'Recruitment',
     technologies: ['Ruby on Rails', 'Next.js', 'AI Search', 'Performance'],
     keyFeatures: [
@@ -64,6 +67,7 @@ export const projects: Project[] = [
     description:
       'Sales page for an online course for people who want to start working in dental care. I built it inside the job platform\'s website, served on its own URL.',
     imageUrl: '/tandvacature.svg',
+    screenshot: '/projects/tandcursus.jpg',
     domain: 'EdTech',
     technologies: ['React', 'TypeScript'],
     keyFeatures: [
@@ -103,6 +107,7 @@ export const projects: Project[] = [
     description:
       'Event booking platform for multiple US clients: events, groups, seat limits and paid bookings. I led a small team on it and found and fixed its performance gaps in 2026.',
     imageUrl: '/planhero.png',
+    screenshot: '/projects/planhero.jpg',
     domain: 'Events SaaS',
     technologies: ['Rails 7', 'Team Lead', 'Performance'],
     keyFeatures: [
@@ -121,6 +126,7 @@ export const projects: Project[] = [
     description:
       'Platform where approved users borrow up to $5,000 after a small security deposit, with Plaid bank linking for automatic instalments.',
     imageUrl: '/snaprent.png',
+    screenshot: '/projects/snaprent.jpg',
     domain: 'FinTech',
     technologies: ['Rails 7', 'Plaid', 'BlueInk', 'Verified'],
     contributions: [
@@ -135,6 +141,7 @@ export const projects: Project[] = [
     description:
       'An AI-powered ingestion pipeline for a college athletics intelligence platform. It replaced a manual contract-processing workflow with upload, AI extraction, preview and one-step import.',
     imageUrl: '/winad.png',
+    screenshot: '/projects/win-ad.jpg',
     domain: 'AI / LLM',
     technologies: ['Ruby on Rails', 'Hotwire', 'Unstract', 'Portkey', 'Prompt Engineering'],
     problemSolved:
@@ -159,6 +166,7 @@ export const projects: Project[] = [
     description:
       'Freelance build of a multi-page company website in React and TypeScript.',
     imageUrl: '/dataviridian.svg',
+    screenshot: '/projects/data-viridian.jpg',
     domain: 'Freelance',
     technologies: ['React', 'TypeScript'],
     keyFeatures: [
@@ -177,6 +185,7 @@ export const projects: Project[] = [
     description:
       'Therapist session platform with hourly rates and reporting. I improved performance and fixed a reporting bug around historical rates.',
     imageUrl: '/telesesh.svg',
+    screenshot: '/projects/telesesh.jpg',
     domain: 'HealthTech',
     technologies: ['Rails 7', 'React'],
     contributions: [
@@ -223,6 +232,7 @@ export const projects: Project[] = [
     description:
       'Planning and organising tool built for hunters, covering everything from applications to the hunting season in one place.',
     imageUrl: '/hunt_wallet.png',
+    screenshot: '/projects/huntwallet.jpg',
     domain: 'Consumer SaaS',
     technologies: ['Ruby on Rails'],
     keyFeatures: [
