@@ -92,6 +92,7 @@ export const projects: Project[] = [
     description:
       'Learner-tracking platform for a network of schools in the US and Pakistan, used by admins, guides, learners and parents for weekly trackers, badge plans, quests and reflections.',
     imageUrl: '/journey-tracker.png',
+    screenshot: '/projects/journey-tracker.jpg',
     domain: 'EdTech',
     technologies: ['Rails 8', 'Hotwire', 'Stimulus', 'Import Maps', 'Tailwind CSS', 'GoodJob'],
     contributions: [
@@ -216,6 +217,7 @@ export const projects: Project[] = [
     description:
       'Education suite built on Rails 5 with a modular, plugin-based architecture. Together with my team lead, I created a new Rails plugin for the mobile app API and built all of its endpoints.',
     imageUrl: '/astria.svg',
+    screenshot: '/projects/astria-learning.jpg',
     domain: 'EdTech',
     technologies: ['Ruby on Rails 5', 'Rails Plugins', 'REST APIs'],
     architectureHighlights: [
@@ -249,6 +251,7 @@ export const projects: Project[] = [
     description:
       'Locker management system with hardware integration: real-time locker status, secure access control and configurable lockers.',
     imageUrl: '/elocker.svg',
+    screenshot: '/projects/elocker.jpg',
     domain: 'IoT / Hardware',
     technologies: ['Ruby on Rails', 'Hardware Integration'],
     keyFeatures: [
