@@ -99,10 +99,6 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 };
 
 const Works: React.FC = () => {
-  // Featured projects lead the grid; everything else keeps its authored order.
-  const ordered = [...projects].sort(
-    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
-  );
 
   return (
     <section id="projects" className="section">
@@ -116,7 +112,7 @@ const Works: React.FC = () => {
         </Reveal>
 
         <div className="projects-grid">
-          {ordered.map((project, i) => (
+          {projects.map((project, i) => (
             <ProjectCard key={project.slug} project={project} index={i} />
           ))}
         </div>
