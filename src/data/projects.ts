@@ -45,7 +45,7 @@ export const projects: Project[] = [
     description:
       'Dutch job platform for dental care, where practices post vacancies and candidates get matched to them. I work on the platform at app.tandvacature.nl and rebuilt the public website at tandvacature.nl.',
     imageUrl: '/tandvacature.svg',
-    domain: 'Recruitment · Tandvacature',
+    domain: 'Recruitment',
     featured: true,
     technologies: ['Ruby on Rails', 'Next.js', 'AI Search', 'Performance'],
     keyFeatures: [
@@ -63,11 +63,11 @@ export const projects: Project[] = [
   },
   {
     slug: 'win-ad',
-    name: 'WinAD (Winthrop Intelligence)',
+    name: 'WinAD',
     description:
       'An AI-powered ingestion pipeline for a college athletics intelligence platform. It replaced a manual contract-processing workflow with upload, AI extraction, preview and one-step import.',
     imageUrl: '/winad.png',
-    domain: 'AI / LLM · Infinikorn',
+    domain: 'AI / LLM',
     featured: true,
     technologies: ['Ruby on Rails', 'Hotwire', 'Unstract', 'Portkey', 'Prompt Engineering'],
     problemSolved:
@@ -90,9 +90,9 @@ export const projects: Project[] = [
     slug: 'journey-tracker',
     name: 'Journey Tracker',
     description:
-      'Learner-tracking platform for Acton Academy campuses in the US and Pakistan, used by admins, guides, learners and parents for weekly trackers, badge plans, quests and reflections.',
+      'Learner-tracking platform for a network of schools in the US and Pakistan, used by admins, guides, learners and parents for weekly trackers, badge plans, quests and reflections.',
     imageUrl: '/journey-tracker.png',
-    domain: 'EdTech · Infinikorn',
+    domain: 'EdTech',
     featured: true,
     technologies: ['Rails 8', 'Hotwire', 'Stimulus', 'Import Maps', 'Tailwind CSS', 'GoodJob'],
     contributions: [
@@ -106,9 +106,9 @@ export const projects: Project[] = [
     slug: 'jarvis',
     name: 'Jarvis',
     description:
-      'Dubizzle Labs CRM platform serving products such as Zameen, OLX, Bayut and Dubizzle. I built client-requested features and led a large data migration from another host.',
+      'CRM platform used by several large property and classifieds marketplaces. I built client-requested features and led a large data migration from another host.',
     imageUrl: '/jarvis.svg',
-    domain: 'CRM · Dubizzle Labs',
+    domain: 'CRM',
     featured: true,
     technologies: ['Ruby on Rails 6', 'MySQL', 'Elasticsearch', 'AWS'],
     contributions: [
@@ -124,9 +124,9 @@ export const projects: Project[] = [
     slug: 'tandcursus',
     name: 'TandCursus',
     description:
-      'Sales page for Tandvacature\'s online course for people who want to start working in dental care. I built it inside the Tandvacature codebase, served on its own URL.',
+      'Sales page for an online course for people who want to start working in dental care. I built it inside the job platform\'s codebase, served on its own URL.',
     imageUrl: '/tandvacature.svg',
-    domain: 'EdTech · Tandvacature',
+    domain: 'EdTech',
     links: [{ label: 'tandvacature.nl/tandcursus', href: 'https://tandvacature.nl/tandcursus' }],
   },
   {
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     description:
       'Event booking platform for multiple US clients: events, groups, seat limits and paid bookings. I led a small team on it and found and fixed its performance gaps in 2026.',
     imageUrl: '/planhero.png',
-    domain: 'Events SaaS · Infinikorn',
+    domain: 'Events SaaS',
     technologies: ['Rails 7', 'Team Lead', 'Performance'],
   },
   {
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     description:
       'Platform where approved users borrow up to $5,000 after a small security deposit, with Plaid bank linking for automatic instalments.',
     imageUrl: '/snaprent.png',
-    domain: 'FinTech · Infinikorn',
+    domain: 'FinTech',
     technologies: ['Rails 7', 'Plaid', 'BlueInk', 'Verified'],
     contributions: [
       'Replaced SignNow with BlueInk for e-signatures.',
@@ -164,7 +164,7 @@ export const projects: Project[] = [
     description:
       'Therapist session platform with hourly rates and reporting. I improved performance and fixed a reporting bug around historical rates.',
     imageUrl: '/telesesh.svg',
-    domain: 'HealthTech · Infinikorn',
+    domain: 'HealthTech',
     technologies: ['Rails 7', 'React'],
     contributions: [
       'Added a rate-history model so past reports keep the rate that applied at the time, instead of recalculating with today\'s rate.',
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     description:
       'Education suite built on Rails 5 with a modular, plugin-based architecture. Together with my team lead, I created a new Rails plugin for the mobile app API and built all of its endpoints.',
     imageUrl: '/astria.svg',
-    domain: 'EdTech · DevnTech',
+    domain: 'EdTech',
     technologies: ['Rails 5', 'Rails Plugins', 'REST APIs'],
   },
   {

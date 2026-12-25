@@ -15,17 +15,14 @@ const monogram = (name: string) =>
     .toUpperCase();
 
 const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
-  const { slug, name, description, imageUrl, domain, featured, technologies, github, liveDemo, links } =
-    project;
+  const { slug, name, description, imageUrl, domain, technologies, github, liveDemo, links } = project;
   const caseStudy = hasCaseStudy(project) ? caseStudyPath(slug) : null;
 
   return (
     <Reveal
       as="article"
       delay={Math.min(index, 5) * 70}
-      className={`project-card card-surface ${featured ? 'is-featured' : ''} ${
-        caseStudy ? 'has-case-study' : ''
-      }`}
+      className={`project-card card-surface ${caseStudy ? 'has-case-study' : ''}`}
     >
       <div className="project-head">
         <div className={`project-logo ${imageUrl ? '' : 'is-monogram'}`}>
@@ -114,8 +111,7 @@ const Works: React.FC = () => {
           <span className="section-eyebrow">Work</span>
           <h2 className="section-title">Featured Projects</h2>
           <p className="section-sub">
-            Client work from Tandvacature, Infinikorn, Dubizzle Labs and DevnTech, plus freelance projects. Open a
-            card for the full case study.
+            Client and freelance projects I have worked on. Open a card for the full case study.
           </p>
         </Reveal>
 
