@@ -80,12 +80,13 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'tandvacature.nl/tandcursus', href: 'https://tandvacature.nl/tandcursus' }],
   },
-  {
-    slug: 'dentolingo',
-    name: 'Dentolingo',
-    description: 'A website for learning Dutch dental terms. Still in development.',
-    domain: 'EdTech · In development',
-  },
+  // Hidden until it launches. Uncomment to show it again (add a screenshot first).
+  // {
+  //   slug: 'dentolingo',
+  //   name: 'Dentolingo',
+  //   description: 'A website for learning Dutch dental terms. Still in development.',
+  //   domain: 'EdTech · In development',
+  // },
   {
     slug: 'journey-tracker',
     name: 'Journey Tracker',
@@ -192,23 +193,6 @@ export const projects: Project[] = [
     contributions: [
       'Added a rate-history model so past reports keep the rate that applied at the time, instead of recalculating with today\'s rate.',
       'Improved application performance.',
-    ],
-  },
-  {
-    slug: 'jarvis',
-    name: 'Jarvis',
-    description:
-      'CRM platform used by several large property and classifieds marketplaces. I built client-requested features and led a large data migration from another host.',
-    imageUrl: '/jarvis.svg',
-    domain: 'CRM',
-    technologies: ['Ruby on Rails 6', 'MySQL', 'Elasticsearch', 'AWS'],
-    contributions: [
-      'Implemented new client requests as backend features in Rails 6.',
-      'Designed and optimised MySQL structures and internal APIs between system components.',
-      'Migrated data from another host with the lowest runtime and minimum data loss.',
-    ],
-    businessImpact: [
-      'Cut the migration from ~30 days of execution time to 4–5 hours by rewriting the scripts in native SQL.',
     ],
   },
   {
