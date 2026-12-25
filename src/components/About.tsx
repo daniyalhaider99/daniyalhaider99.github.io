@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { FaCode, FaRocket } from 'react-icons/fa';
 import Reveal from './Reveal';
-import { projects } from '../data/projects';
 import './About.css';
 
 const CAREER_START = new Date(2022, 6, 20);
@@ -23,7 +22,7 @@ const About: React.FC = () => {
   // Derived, not asserted, so they cannot drift out of date.
   const stats = [
     { icon: <FaCode />, value: `${years}+`, label: 'Years building with Rails' },
-    { icon: <FaRocket />, value: `${projects.length}`, label: 'Production projects' },
+    { icon: <FaRocket />, value: '10+', label: 'Production projects' },
   ];
 
   return (

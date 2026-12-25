@@ -16,6 +16,8 @@ const WEBSITE_ID = abs('/#website');
 const OG_IMAGE = abs('/og-image.png');
 
 const today = () => new Date().toISOString().slice(0, 10);
+/** Full ISO 8601 datetime, e.g. 2026-12-25T10:30:00Z. Google rejects a bare date for dateModified. */
+const nowIso = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 export const routes: string[] = ['/', ...caseStudies.map((p) => caseStudyPath(p.slug))];
 
@@ -117,7 +119,7 @@ const homeMeta = (): Meta => {
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': PERSON_ID },
         about: { '@id': PERSON_ID },
-        dateModified: today(),
+        dateModified: nowIso(),
         hasPart: caseStudies.map((p) => ({ '@id': abs(`${caseStudyPath(p.slug)}#article`) })),
       },
       {
@@ -155,7 +157,7 @@ const projectMeta = (p: Project): Meta => {
         mainEntityOfPage: abs(path),
         isPartOf: { '@id': WEBSITE_ID },
         author: { '@id': PERSON_ID },
-        dateModified: today(),
+        dateModified: nowIso(),
         inLanguage: 'en',
         ...(p.technologies?.length ? { keywords: p.technologies.join(', ') } : {}),
         ...(p.domain ? { genre: p.domain } : {}),

@@ -1,22 +1,60 @@
-/* CSS columns give a masonry flow without the ragged bottom edge a grid would
-   leave, and the quotes vary a lot in length. */
-.testimonials-grid {
-  column-count: 3;
-  column-gap: var(--sp-4);
+/* Two rows of fixed-size cards that roll continuously in opposite directions.
+   Hovering a row pauses it so a quote can be read. */
+.marquee-stack {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.marquee {
+  --card-w: 380px;
+  --card-h: 248px;
+  --gap: var(--sp-4);
+  --duration: 70s;
+  overflow: hidden;
+  /* Fade the cards in and out at the edges instead of a hard cut. */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-roll var(--duration) linear infinite;
+}
+
+.marquee.is-reverse .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-roll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .testimonial-card {
-  /* `break-inside` keeps a card from splitting across two columns. */
-  break-inside: avoid;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-3);
+  flex: 0 0 var(--card-w);
+  height: var(--card-h);
+  /* Margin rather than flex gap, so both halves of the track are exactly the
+     same width and the loop lands seamlessly. */
+  margin-right: var(--gap);
   padding: var(--sp-5);
-  margin-bottom: var(--sp-4);
 }
 
 .testimonial-quote {
-  font-size: 1.15rem;
+  flex-shrink: 0;
+  font-size: 1rem;
   color: var(--primary);
   opacity: 0.55;
   transition: opacity var(--t-base);
@@ -27,7 +65,13 @@
 }
 
 .testimonial-text {
+  flex: 1;
   margin: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
   font-size: var(--fs-sm);
   line-height: var(--lh-normal);
   color: var(--text-muted);
@@ -37,7 +81,7 @@
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding-top: var(--sp-4);
+  padding-top: var(--sp-3);
   border-top: 1px solid var(--border);
 }
 
@@ -45,8 +89,8 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--primary-a20), var(--accent-a10));
   border: 1px solid var(--primary-a20);
@@ -71,18 +115,31 @@
   margin-top: var(--sp-6);
 }
 
-@media (max-width: 980px) {
-  .testimonials-grid {
-    column-count: 2;
-  }
-}
-
 @media (max-width: 640px) {
-  .testimonials-grid {
-    column-count: 1;
+  .marquee {
+    --card-w: 290px;
+    --card-h: 260px;
+    --duration: 55s;
   }
 
   .testimonials-actions .btn {
     width: 100%;
+  }
+}
+
+/* No motion: the rows become plain swipeable strips. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-track > [aria-hidden='true'] {
+    display: none;
   }
 }

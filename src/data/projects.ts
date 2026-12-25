@@ -11,6 +11,10 @@ export interface Project {
   description: string;
   /** Logo path in /public. Omit it and the card falls back to a monogram tile. */
   imageUrl?: string;
+  /** Set for wordmark logos (wider than tall) so the logo tile stretches to fit. */
+  logoWide?: boolean;
+  /** Screenshot of the live product (960x600) used as the card image. Without one the card shows a logo cover. */
+  screenshot?: string;
   /** Optional short label rendered beside the logo, e.g. "EdTech". */
   domain?: string;
 
@@ -43,6 +47,7 @@ export const projects: Project[] = [
     description:
       'Dutch job platform for dental care, where practices post vacancies and candidates get matched to them. I work on the platform at app.tandvacature.nl and rebuilt the public website at tandvacature.nl.',
     imageUrl: '/tandvacature.svg',
+    screenshot: '/projects/tandvacature.jpg',
     domain: 'Recruitment',
     technologies: ['Ruby on Rails', 'Next.js', 'AI Search', 'Performance'],
     keyFeatures: [
@@ -64,6 +69,7 @@ export const projects: Project[] = [
     description:
       'Sales page for an online course for people who want to start working in dental care. I built it inside the job platform\'s website, served on its own URL.',
     imageUrl: '/tandvacature.svg',
+    screenshot: '/projects/tandcursus.jpg',
     domain: 'EdTech',
     technologies: ['React', 'TypeScript'],
     keyFeatures: [
@@ -76,18 +82,20 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'tandvacature.nl/tandcursus', href: 'https://tandvacature.nl/tandcursus' }],
   },
-  {
-    slug: 'dentolingo',
-    name: 'Dentolingo',
-    description: 'A website for learning Dutch dental terms. Still in development.',
-    domain: 'EdTech · In development',
-  },
+  // Hidden until it launches. Uncomment to show it again (add a screenshot first).
+  // {
+  //   slug: 'dentolingo',
+  //   name: 'Dentolingo',
+  //   description: 'A website for learning Dutch dental terms. Still in development.',
+  //   domain: 'EdTech · In development',
+  // },
   {
     slug: 'journey-tracker',
     name: 'Journey Tracker',
     description:
       'Learner-tracking platform for a network of schools in the US and Pakistan, used by admins, guides, learners and parents for weekly trackers, badge plans, quests and reflections.',
     imageUrl: '/journey-tracker.png',
+    screenshot: '/projects/journey-tracker.jpg',
     domain: 'EdTech',
     technologies: ['Rails 8', 'Hotwire', 'Stimulus', 'Import Maps', 'Tailwind CSS', 'GoodJob'],
     contributions: [
@@ -103,6 +111,7 @@ export const projects: Project[] = [
     description:
       'Event booking platform for multiple US clients: events, groups, seat limits and paid bookings. I led a small team on it and found and fixed its performance gaps in 2026.',
     imageUrl: '/planhero.png',
+    screenshot: '/projects/planhero.jpg',
     domain: 'Events SaaS',
     technologies: ['Rails 7', 'Team Lead', 'Performance'],
     keyFeatures: [
@@ -121,6 +130,7 @@ export const projects: Project[] = [
     description:
       'Platform where approved users borrow up to $5,000 after a small security deposit, with Plaid bank linking for automatic instalments.',
     imageUrl: '/snaprent.png',
+    screenshot: '/projects/snaprent.jpg',
     domain: 'FinTech',
     technologies: ['Rails 7', 'Plaid', 'BlueInk', 'Verified'],
     contributions: [
@@ -134,7 +144,9 @@ export const projects: Project[] = [
     name: 'WinAD',
     description:
       'An AI-powered ingestion pipeline for a college athletics intelligence platform. It replaced a manual contract-processing workflow with upload, AI extraction, preview and one-step import.',
-    imageUrl: '/winad.png',
+    imageUrl: '/winad-logo.png',
+    logoWide: true,
+    screenshot: '/projects/win-ad.jpg',
     domain: 'AI / LLM',
     technologies: ['Ruby on Rails', 'Hotwire', 'Unstract', 'Portkey', 'Prompt Engineering'],
     problemSolved:
@@ -159,6 +171,7 @@ export const projects: Project[] = [
     description:
       'Freelance build of a multi-page company website in React and TypeScript.',
     imageUrl: '/dataviridian.svg',
+    screenshot: '/projects/data-viridian.jpg',
     domain: 'Freelance',
     technologies: ['React', 'TypeScript'],
     keyFeatures: [
@@ -177,6 +190,7 @@ export const projects: Project[] = [
     description:
       'Therapist session platform with hourly rates and reporting. I improved performance and fixed a reporting bug around historical rates.',
     imageUrl: '/telesesh.svg',
+    screenshot: '/projects/telesesh.jpg',
     domain: 'HealthTech',
     technologies: ['Rails 7', 'React'],
     contributions: [
@@ -185,28 +199,12 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'jarvis',
-    name: 'Jarvis',
-    description:
-      'CRM platform used by several large property and classifieds marketplaces. I built client-requested features and led a large data migration from another host.',
-    imageUrl: '/jarvis.svg',
-    domain: 'CRM',
-    technologies: ['Ruby on Rails 6', 'MySQL', 'Elasticsearch', 'AWS'],
-    contributions: [
-      'Implemented new client requests as backend features in Rails 6.',
-      'Designed and optimised MySQL structures and internal APIs between system components.',
-      'Migrated data from another host with the lowest runtime and minimum data loss.',
-    ],
-    businessImpact: [
-      'Cut the migration from ~30 days of execution time to 4–5 hours by rewriting the scripts in native SQL.',
-    ],
-  },
-  {
     slug: 'astria-learning',
     name: 'Astria Learning',
     description:
       'Education suite built on Rails 5 with a modular, plugin-based architecture. Together with my team lead, I created a new Rails plugin for the mobile app API and built all of its endpoints.',
     imageUrl: '/astria.svg',
+    screenshot: '/projects/astria-learning.jpg',
     domain: 'EdTech',
     technologies: ['Ruby on Rails 5', 'Rails Plugins', 'REST APIs'],
     architectureHighlights: [
@@ -223,6 +221,7 @@ export const projects: Project[] = [
     description:
       'Planning and organising tool built for hunters, covering everything from applications to the hunting season in one place.',
     imageUrl: '/hunt_wallet.png',
+    screenshot: '/projects/huntwallet.jpg',
     domain: 'Consumer SaaS',
     technologies: ['Ruby on Rails'],
     keyFeatures: [
@@ -239,6 +238,7 @@ export const projects: Project[] = [
     description:
       'Locker management system with hardware integration: real-time locker status, secure access control and configurable lockers.',
     imageUrl: '/elocker.svg',
+    screenshot: '/projects/elocker.jpg',
     domain: 'IoT / Hardware',
     technologies: ['Ruby on Rails', 'Hardware Integration'],
     keyFeatures: [
