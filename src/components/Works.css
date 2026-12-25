@@ -1,12 +1,17 @@
-/* Auto-fitting grid: 1 column on phones, 2 on tablets, 3 on desktop — stays
-   balanced whether there are 5 projects or 20. */
+/* Uniform grid: every card is the same width, and every row the same height
+   (the tallest card sets it), so the tiles read as one even set. */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  /* Let the smaller cards backfill the gaps beside the 2-column featured ones. */
-  grid-auto-flow: row dense;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: var(--sp-5);
-  align-items: start;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-card {
@@ -15,13 +20,6 @@
   gap: var(--sp-4);
   padding: var(--sp-5);
   overflow: hidden;
-}
-
-/* A featured project claims two columns where there is room for it. */
-@media (min-width: 900px) {
-  .project-card.is-featured {
-    grid-column: span 2;
-  }
 }
 
 /* Accent hairline along the top edge, revealed on hover. */
@@ -183,10 +181,14 @@
   cursor: pointer;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .projects-grid {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
   }
+}
+
+@media (max-width: 480px) {
 
   .project-card {
     padding: var(--sp-4);
