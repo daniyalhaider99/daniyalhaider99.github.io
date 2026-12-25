@@ -40,10 +40,33 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
+    slug: 'tandvacature',
+    name: 'Tandvacature',
+    description:
+      'Dutch job platform for dental care, where practices post vacancies and candidates get matched to them. I work on the platform at app.tandvacature.nl and rebuilt the public website at tandvacature.nl.',
+    imageUrl: '/tandvacature.svg',
+    domain: 'Recruitment · Tandvacature',
+    featured: true,
+    technologies: ['Ruby on Rails', 'Next.js', 'AI Search', 'Performance'],
+    keyFeatures: [
+      'Lists more than 5,500 dental practices and labs in the Netherlands and Belgium, with over 3,000 vacancies.',
+      'Practices see a candidate\'s experience before their name.',
+    ],
+    contributions: [
+      'Built the AI search form.',
+      'Introduced onboarding for candidates and for practices, and kept adding features to both.',
+      'Found the performance bottlenecks, including N+1 queries, and fixed them.',
+      'Improved the UI and UX and updated many existing features.',
+      'Designed and built a new public website from scratch. It replaced the old WordPress site, and I connected it to the application, which had been separate until then.',
+    ],
+    links: [{ label: 'tandvacature.nl', href: 'https://tandvacature.nl' }],
+  },
+  {
     slug: 'win-ad',
     name: 'WinAD (Winthrop Intelligence)',
     description:
       'An AI-powered ingestion pipeline for a college athletics intelligence platform. It replaced a manual contract-processing workflow with upload, AI extraction, preview and one-step import.',
+    imageUrl: '/winad.png',
     domain: 'AI / LLM · Infinikorn',
     featured: true,
     technologies: ['Ruby on Rails', 'Hotwire', 'Unstract', 'Portkey', 'Prompt Engineering'],
@@ -68,6 +91,7 @@ export const projects: Project[] = [
     name: 'Journey Tracker',
     description:
       'Learner-tracking platform for Acton Academy campuses in the US and Pakistan, used by admins, guides, learners and parents for weekly trackers, badge plans, quests and reflections.',
+    imageUrl: '/journey-tracker.png',
     domain: 'EdTech · Infinikorn',
     featured: true,
     technologies: ['Rails 8', 'Hotwire', 'Stimulus', 'Import Maps', 'Tailwind CSS', 'GoodJob'],
@@ -97,10 +121,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'tandcursus',
+    name: 'TandCursus',
+    description:
+      'Sales page for Tandvacature\'s online course for people who want to start working in dental care. I built it inside the Tandvacature codebase, served on its own URL.',
+    imageUrl: '/tandvacature.svg',
+    domain: 'EdTech · Tandvacature',
+    links: [{ label: 'tandvacature.nl/tandcursus', href: 'https://tandvacature.nl/tandcursus' }],
+  },
+  {
+    slug: 'dentolingo',
+    name: 'Dentolingo',
+    description: 'A website for learning Dutch dental terms. Still in development.',
+    domain: 'EdTech · In development',
+  },
+  {
     slug: 'planhero',
     name: 'PlanHero',
     description:
       'Event booking platform for multiple US clients: events, groups, seat limits and paid bookings. I led a small team on it and found and fixed its performance gaps in 2026.',
+    imageUrl: '/planhero.png',
     domain: 'Events SaaS · Infinikorn',
     technologies: ['Rails 7', 'Team Lead', 'Performance'],
   },
@@ -109,6 +149,7 @@ export const projects: Project[] = [
     name: 'SnapRent',
     description:
       'Platform where approved users borrow up to $5,000 after a small security deposit, with Plaid bank linking for automatic instalments.',
+    imageUrl: '/snaprent.png',
     domain: 'FinTech · Infinikorn',
     technologies: ['Rails 7', 'Plaid', 'BlueInk', 'Verified'],
     contributions: [
@@ -144,6 +185,7 @@ export const projects: Project[] = [
     name: 'Data Viridian',
     description:
       'Freelance build of a multi-page company website in React and TypeScript.',
+    imageUrl: '/dataviridian.svg',
     domain: 'Freelance',
     technologies: ['React', 'TypeScript'],
     links: [{ label: 'dataviridian.com', href: 'https://dataviridian.com' }],
