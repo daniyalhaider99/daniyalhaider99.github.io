@@ -18,7 +18,10 @@ const monogram = (name: string) =>
     .toUpperCase();
 
 const Logo: React.FC<{ project: Project; className: string }> = ({ project, className }) => (
-  <span className={`${className} ${project.imageUrl ? '' : 'is-monogram'}`} aria-hidden="true">
+  <span
+    className={`${className} ${project.imageUrl ? '' : 'is-monogram'} ${project.logoWide ? 'is-wide' : ''}`}
+    aria-hidden="true"
+  >
     {project.imageUrl ? (
       <img src={project.imageUrl} alt="" loading="lazy" decoding="async" />
     ) : (

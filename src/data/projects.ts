@@ -11,6 +11,8 @@ export interface Project {
   description: string;
   /** Logo path in /public. Omit it and the card falls back to a monogram tile. */
   imageUrl?: string;
+  /** Set for wordmark logos (wider than tall) so the logo tile stretches to fit. */
+  logoWide?: boolean;
   /** Screenshot of the live product (960x600) used as the card image. Without one the card shows a logo cover. */
   screenshot?: string;
   /** Optional short label rendered beside the logo, e.g. "EdTech". */
@@ -142,7 +144,8 @@ export const projects: Project[] = [
     name: 'WinAD',
     description:
       'An AI-powered ingestion pipeline for a college athletics intelligence platform. It replaced a manual contract-processing workflow with upload, AI extraction, preview and one-step import.',
-    imageUrl: '/winad.png',
+    imageUrl: '/winad-logo.png',
+    logoWide: true,
     screenshot: '/projects/win-ad.jpg',
     domain: 'AI / LLM',
     technologies: ['Ruby on Rails', 'Hotwire', 'Unstract', 'Portkey', 'Prompt Engineering'],
