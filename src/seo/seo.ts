@@ -136,7 +136,8 @@ const homeMeta = (): Meta => {
 
 const projectMeta = (p: Project): Meta => {
   const path = caseStudyPath(p.slug);
-  const title = `${p.name}: Ruby on Rails Case Study | ${site.name}`;
+  const isRails = (p.technologies ?? []).some((tech) => /rails/i.test(tech));
+  const title = `${p.name}: ${isRails ? 'Ruby on Rails ' : ''}Case Study | ${site.name}`;
   return {
     title,
     description: p.description,

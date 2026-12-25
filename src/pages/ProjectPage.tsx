@@ -34,6 +34,7 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
   } = project;
 
   const others = caseStudies.filter((p) => p.slug !== project.slug);
+  const isRails = (technologies ?? []).some((tech) => /rails/i.test(tech));
 
   return (
     <>
@@ -101,7 +102,9 @@ const ProjectPage: React.FC<{ project: Project }> = ({ project }) => {
 
           <aside className="cs-cta card-surface">
             <div>
-              <h2 className="cs-cta-title">Have a Rails app that needs similar work?</h2>
+              <h2 className="cs-cta-title">
+                {isRails ? 'Have a Rails app that needs similar work?' : 'Have a project that needs similar work?'}
+              </h2>
               <p className="cs-text">
                 I take on remote contract work. Tell me about your project.
               </p>
